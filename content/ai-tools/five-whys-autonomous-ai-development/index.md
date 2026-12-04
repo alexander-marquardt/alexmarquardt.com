@@ -33,7 +33,7 @@ Three parties manage this, each at a different level. The machinery is described
 
 - **Code decides what runs.** A scheduler assigns issues to a fixed number of slots (agents allowed to run at once), by priority and by weights given to each lane, a stream of work such as one repository. No model is asked what to do next.
 - **A coordinator agent watches the fleet.** It notices what is stuck or failing, asks the five whys and files the fixes.
-- **A human maintainer sets direction:** the rulings, standing decisions on how the fleet works and what matters most.
+- **The maintainers set direction:** the rulings, standing decisions on how the fleet works and what matters most.
 
 This is why the five whys matter here. Nobody watches each failure as it happens. The first explanation an agent gives is usually plausible and often correct as far as it goes, and unless something forces it deeper, that explanation becomes the fix.
 

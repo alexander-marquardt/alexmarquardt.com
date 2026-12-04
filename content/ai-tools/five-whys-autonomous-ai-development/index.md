@@ -98,10 +98,10 @@ I counted issues with a why chain in the main codebase and the fleet's own repos
 
 | | Chains | 5+ steps | "Class fix:" line |
 |---|---|---|---|
-| Before 23 November | 170 | 4% | 1% |
+| Before 23 November | 170 | 5% | 1% |
 | 23 November to 3 December | 454 | 88% | 51% |
 
-The method: every issue body with a `Why chain` heading, split by creation date, counting the numbered steps under the heading and whether a line starts with "Class fix:" or "Class-Fix:". The 1% is close to zero by construction: the old rule had no class-fix line.
+The method: every issue body with a `Why chain` heading, split by creation date, counting the numbered steps under the heading and whether a line or a numbered step starts with "Class fix:" or "Class-Fix:". The 1% is close to zero by construction: the old rule had no class-fix line.
 
 Part of that jump is the rule itself: it now requires five steps and a class-fix line, and a gate that checks a minimum gets the minimum. Under the three-step rule, most chains had exactly three steps. So the table shows that behaviour changed. It does not show that failures fell.
 
@@ -120,11 +120,12 @@ When you record a failure, add a section "### Why chain" with numbered steps.
   or says "hypothesis:" and names the test that would settle it.
 - At least five steps. The chain may end at step 4 if that step is the
   class fix, or earlier at an external cause (with evidence).
-- Include one step on why this was not caught (missing test, check,
-  review) and one on why it was not prevented (design or process).
-- Otherwise the last step is "Class fix:", the change that would prevent every failure of
+- Unless the chain ends at an external cause, the last step starts with
+  "Class fix:" and names the change that would prevent every failure of
   this kind, not only this one. Record it as separate work (an issue,
   a ticket).
+- Include one step on why this was not caught (missing test, check,
+  review) and one on why it was not prevented (design or process).
 - A fix for this instance may land now, but it does not close the class.
 - Do not fill in a template: each question follows from the last answer.
 - If I suggest a cause, test it before you agree with it.

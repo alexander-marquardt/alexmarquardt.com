@@ -1,35 +1,35 @@
 ---
 showtoc: true
-title: "Five whys for coding agents: one flaky test, about 500 more"
+title: "Five whys for coding agents: one flaky test, about 500 unpinned clock reads"
 date: 2026-12-04
 draft: true
 slug: five-whys-autonomous-ai-development
 tags: ["ai", "agents", "developer-tooling", "claude", "engineering-productivity"]
 categories: ["AI-Assisted Development"]
-description: "Coding agents fix the mechanism that broke and stop there. Requiring an evidenced chain of five whys, answered by the agent that failed, pushes them to the fix for the whole class. One test that read the real clock led to about 500 more. Examples, honest limits, and the rule as a prompt you can copy."
+description: "Coding agents fix the mechanism that broke and stop there. Requiring an evidenced chain of five whys, answered by the agent that failed, pushes them to the fix for the whole class. One test that read the real clock led to about 500 other reads of it. Examples, honest limits, and the rule as a prompt you can copy."
 ---
 
-## One test, and about 500 more
+## One test, and about 500 clock reads like it
 
-For days, the main branch of the code that runs our fleet of coding agents went red (its CI failed, which holds every merge) at about the same hour each day, from about 11:00 to 15:00 UTC. The cause was one test that read the real clock: when the time crossed a boundary, the test failed.
+On 30 November, the main branch of the code that runs our fleet of coding agents went red at about 11:00 UTC (its CI failed, which holds every merge) and stayed red for about four hours. The cause was one test that read the real clock: when the time crossed a boundary, the test failed. Left alone, it would have failed in the same four hours every day.
 
 The agent's fix for that test was already on its way, and it was correct. By the usual standard, the work was done.
 
-The question that mattered came from the review of the failure, not from the fix. The coordinating agent, asked why main kept going red, went one step further than the fix: the test is fixed, so why will the next test be written the same way? The answer: nothing refused a test that reads the real clock. I approved filing that as its own work.
+The question that mattered came from the review of the failure, not from the fix. The agent that supervises the others was asked why main had gone red. It went one step further than the fix: the test is fixed, so what stops the next test being written the same way? The answer: nothing refused a test that reads the real clock. I approved filing that as its own work.
 
 That led to a class fix, a change that prevents every failure of the kind rather than this one: time is an input to tests, and a gate (a CI check that refuses a change) now refuses a new test line that reads the real clock without a fixed time. When the gate merged on 30 November, its scan of the tree listed about 500 unpinned real-clock reads in about 180 test modules, each one a place where a test's result could depend on when it ran. Most were harmless; nobody knew which. The gate refused new reads at once, and the old ones were cleared in 13 follow-up pull requests, reaching zero on 2 December.
 
-In the two weeks before, this class had been filed five times, on three separate days. In the four days since the gate merged, it has not happened again; that is too short to prove much.
+This class had been filed twice before, on 17 and 18 November, and three times on the day itself. In the four days since the gate merged, it has not happened again; that is too short to prove much.
 
 The one-test fix removed one read. The other 500 or so were found only because someone asked one more why. That chain was short, five one-line steps with no evidence cited, and it would not pass the rule this article describes. But it shows the mechanism: the next why came from something insisting on it, not from the agent that fixed the test.
 
 ## The setup
 
-The project is an e-commerce search solution: one main codebase and three sister repositories, worked on around the clock by a fleet of coding agents, with the humans on the project setting direction. In October the main repository merged 1,652 pull requests; across all four, the project merges about 690 a week.
+The project is an e-commerce search solution: a main codebase, three sister repositories, and a separate repository for the code that runs the fleet, worked on around the clock by a fleet of coding agents, with the humans on the project setting direction. In October the main repository merged 1,652 pull requests, and the main codebase with its three sister repositories merged about 690 a week, as [the guardrails article](/ai-tools/coding-agents-codebase-under-control/) reported.
 
 Every change follows the same loop. An issue describes the work. An agent picks it up, implements it in its own clone of the repository and opens a pull request. CI runs, a separate reviewer agent reads the change, and it merges. Every failure along the way, from a red build to a stalled pull request, becomes a new issue, and an agent picks that up in turn.
 
-Three parties manage this, each at a different level ([the orchestration layer article](/ai-tools/coding-agent-fleet-orchestration-layer/) describes the machinery):
+Three parties manage this, each at a different level. The machinery is described in [the orchestration layer article](/ai-tools/coding-agent-fleet-orchestration-layer/); here is the short version:
 
 - **Code decides what runs.** A scheduler assigns issues to a fixed number of slots (agents allowed to run at once), by priority and by weights given to each lane, a stream of work such as one repository. No model is asked what to do next.
 - **A coordinator agent watches the fleet.** It notices what is stuck or failing, asks the five whys and files the fixes.
@@ -70,13 +70,13 @@ It is tempting to write the five questions down: what broke, why did it break, w
 
 ### Where a chain stops
 
-Five is a floor, not a goal. A chain can end sooner at a cause outside the fleet's control, such as a vendor outage, with evidence. It can also end at the change that prevents the whole class, but only from the fourth step on. A class fix named at step two is usually a fix for this occurrence with a bigger name. The clock case had one: after the 17 November failure, a narrower check already refused a test that compared a literal date with the real clock. The 30 November test compared no literal date, so the check did not stop it. Stop when the answer would have prevented every failure of this kind, not only the one in front of you.
+Five is a floor, not a goal. A chain can end sooner at a cause outside the fleet's control, such as a vendor outage, with evidence. It can also end at the change that prevents the whole class, but only from the fourth step on. A class fix named at step two is usually a fix for this occurrence with a bigger name. The clock class had an example from two weeks earlier: after a 17 November failure, a check was added that refused a test comparing a literal date with the real clock. It was a fix for that occurrence with a bigger name, and the 30 November test, which compared no literal date, passed it. Stop when the answer would have prevented every failure of this kind, not only the one in front of you.
 
 ### Why three was not enough
 
 The rule began with three steps. It moved to five after a search engine in the project applied a policy that had been deleted the evening before. The first whys reached the mechanism: the engine held an old copy of its policies, because a refresh signal never arrived, because a write guard dropped it. Stopping there means "fix the guard", and that fix merged the same day.
 
-Asked two more whys, the answer was that invalidation was a second call every writer had to remember, and no test made an outside write and checked that a running engine followed it. The class fix, which I ruled on that morning, put invalidation in the same call that records the change, so no writer can do one and forget the other, dropped any time limit as a backstop, and added a check that fails in development whenever an engine falls behind. That covered three stale writes from that evening, not just the one noticed, and no stale-cache failure has been filed since. Here too, a person asked the further whys; the five-step rule exists so that agents ask them without being asked.
+Asked two more whys, the answer was that invalidation was a second call every writer had to remember, and no test made an outside write and checked that a running engine followed it. The class fix, which I ruled on that morning, put invalidation in the same call that records the change, so no writer can do one and forget the other, dropped any time limit as a backstop, and added a check that fails in development whenever an engine falls behind. That covered every writer, not just the one noticed. In the nine days since, no stale policy has been reported; on 1 December the new check did flag an engine whose vocabularies had fallen behind, and a reload that heals it without a restart is being added. Here too, a person asked the further whys; the five-step rule exists so that agents ask them without being asked.
 
 ## Three shorter examples
 
@@ -88,40 +88,41 @@ Asked two more whys, the answer was that invalidation was a second call every wr
 
 ## Where it falls short
 
-Five whys is not magic, and some chains show that.
-
 After a repository was renamed, the scheduler read zero merged pull requests where there were 45. Search queries had not followed the rename and returned empty results with no error. The chain led to a class fix, an alert when a search comes back empty while a plain read finds rows, and the class came back twice in the following week through paths the alert did not cover. The fix was partial, and the later chains said so.
 
 Another chain, on a main branch red for over four hours, found three separate defects, one behind the other, and fixed each. Its last step still says the class is open, and it recurred about two weeks later. A good chain can end in "we do not yet know how to prevent this", and that is more useful than a confident wrong answer.
 
 ## The numbers, and what they do not show
 
-I counted issues with a why chain in the fleet's two main repositories, before and after the move from three steps to five on 23 November:
+I counted issues with a why chain in the main codebase and the fleet's own repository, before and after the move from three steps to five on 23 November:
 
-| | Chains | 5+ steps | Name a class fix |
+| | Chains | 5+ steps | "Class fix:" line |
 |---|---|---|---|
-| Before 23 November | about 170 | 20% | 2% |
-| 23 November to 3 December | about 470 | 89% | 71% |
+| Before 23 November | 170 | 4% | 1% |
+| 23 November to 3 December | 454 | 88% | 51% |
 
-The method is a count of issue bodies with a `### Why chain` heading, split by creation date; "names a class fix" is a text match on a class-fix line, so read the percentages as rough. The 2% is close to zero by construction: the old rule had no class-fix line.
+The method: every issue body with a `Why chain` heading, split by creation date, counting the numbered steps under the heading and whether a line starts with "Class fix:" or "Class-Fix:". The 1% is close to zero by construction: the old rule had no class-fix line.
 
 Part of that jump is the rule itself: it now requires five steps and a class-fix line, and a gate that checks a minimum gets the minimum. Under the three-step rule, most chains had exactly three steps. So the table shows that behaviour changed. It does not show that failures fell.
 
-The evidence of effect is in the examples: about 500 unpinned clock reads cleared, a fourth script flagged with the same copy, a budget that had come back staying fixed. The windows without a recurrence are still short, 3 to 10 days so far. A follow-up with longer windows will come.
+The evidence of effect is in the examples: about 500 unpinned clock reads cleared, a fourth script flagged with the same copy, a time budget that has stayed fixed since. The windows without a recurrence are still short, 1 to 10 days so far. A follow-up with longer windows will come.
 
 ## The rule, ready to copy
 
 ```text
+A failure is anything that had to be redone, rerun or fixed: a red build,
+a flaky test, a stalled change, a wrong number.
+
 When you record a failure, add a section "### Why chain" with numbered steps.
 
 - Each step answers why the previous step happened.
 - Each step cites evidence I can open (log line, commit, run, file path),
   or says "hypothesis:" and names the test that would settle it.
-- At least five steps. Stop earlier only at an external cause (with
-  evidence) or, from step 4 on, at a class fix.
+- At least five steps. The chain may end at step 4 if that step is the
+  class fix, or earlier at an external cause (with evidence).
 - Include one step on why this was not caught (missing test, check,
   review) and one on why it was not prevented (design or process).
-- End with "Class fix:", the change that would prevent every failure of
+- Otherwise the last step is "Class fix:", the change that would prevent every failure of
   this kind, not only this one. Record it as separate work (an issue,
   a ticket).
 - A fix for this instance may land now, but it does not close the class.

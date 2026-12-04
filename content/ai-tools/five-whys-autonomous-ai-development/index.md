@@ -23,6 +23,22 @@ So the fifth step was a class fix: time is an input to tests, and a gate now ref
 
 The one-test fix addressed 1 of 478 problems. The other 477 were found only because the chain went one step further.
 
+## The setup
+
+The project is an e-commerce search solution: one main codebase and three sister repositories, worked on around the clock by a fleet of coding agents, with one human maintainer. In October the main repository merged 1,652 pull requests; across all four, the project merges about 690 a week.
+
+Every change follows the same loop. An issue describes the work. An agent picks it up, implements it in its own clone of the repository and opens a pull request. CI runs, a separate reviewer agent reads the change, and it merges. Every failure along the way, from a red build to a stalled pull request, becomes a new issue, and an agent picks that up in turn.
+
+Three parties manage this, each at a different level:
+
+- **Code decides what runs.** A scheduler assigns issues to a fixed number of slots, by priority and by weights given to each lane of work. No model is asked what to do next.
+- **A coordinator agent watches the fleet.** It notices what is stuck or failing, asks the five whys and files the fixes.
+- **The maintainer sets direction:** the rulings on how the fleet works and what matters most.
+
+This is why the five whys matter here. Nobody watches each failure as it happens. The first explanation an agent gives is usually plausible and often correct as far as it goes, and unless something forces it deeper, that explanation becomes the fix.
+
+The machinery that runs the loop is described in [the orchestration layer article](/ai-tools/coding-agent-fleet-orchestration-layer/).
+
 ## The trap: a confident fix to one instance
 
 Agents are good at mechanisms. Show one a failure and it will tell you what broke, often correctly, and fix it. The fix makes this occurrence go away, and the agent reports success with full confidence, because it has done what it was asked.
@@ -116,8 +132,8 @@ Give it to the agent that hit the failure, not to the one that is supervising it
 DRAFT NOTES (alexander-marquardt/alexmarquardt.com#37). Not rendered: the page is draft: true.
 
 Before publishing:
-- Related unpublished posts that may get a link once published: the duties that keep the fleet unattended
-  (issue #35 of this repo) and deadlocks (issue #28).
+- Related unpublished posts: the orchestration layer (PR #36, issue #35) is linked in "The setup" and must be
+  published first; deadlocks (issue #28) may get a link once published.
 - Re-count the before/after table and the no-recurrence windows with longer windows (the follow-up).
 
 Sources (private repos; not linked in the text):

@@ -1,5 +1,7 @@
 name: Tests
 
+# The dollar-amount check (issue #41): no article states a dollar amount.
+#
 # The listing gate: the built pages must list exactly the image files on disk.
 # It runs here as well as on the deploy. On the deploy alone it reports an
 # empty listing AFTER the empty listing is live, which is the wrong end of the
@@ -20,6 +22,15 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      # Articles state no dollar amounts (issue #41): what work cost is a
+      # share, a ratio or a token count. Checked on the source, before the
+      # build, so a refused amount is never built, let alone published.
+      - name: Refuse dollar amounts in content
+        run: python3 scripts/check_dollar_amounts.py
+
+      - name: Test the dollar-amount check
+        run: python3 -m unittest discover -s scripts -p 'test_*.py'
 
       - name: Read the pinned Hugo version
         id: hugo

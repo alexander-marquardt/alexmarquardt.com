@@ -1,0 +1,14 @@
+# Dollar amounts in content/ that scripts/check_dollar_amounts.py lets through (issue #41).
+#
+# The maintainer (2026-12-10): "Please don't put dollar amounts in the blog article."
+# What work cost is a share, a ratio or a token count. Each line below is an amount that is NOT
+# the cost of anything an article describes, and was on the site before the check existed.
+# A new article gets no entry here: rewrite the amount.
+#
+# <path under content/> | <text the line contains, or * for the whole file> | <why it stays>
+ai-tools/coding-agents-codebase-under-control/index.md | under $40 | a shopper's search query the article interprets, not a cost
+ai-tools/coding-agents-codebase-under-control/index.md | a price of up to $40 | the price filter read out of that query
+data-generation/synthetic-retail-and-industrial-catalog/index.md | The default build's prices run from $4.37 | the generated catalogue's product prices
+data-generation/open-food-facts-grocery-demo-data/index.md | "Estimated unit price": "28.68 USD/l | a product record's unit price, quoted as data
+about/index.md | revenue exceeding $15B | product revenue in the author's career history
+personal/financial-implications-of-exercising-share-options/index.md | * | a worked example of share-option tax; the amounts are its subject

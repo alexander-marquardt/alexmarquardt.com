@@ -2,6 +2,22 @@
   rm -rf public/
   hugo server -D --baseURL http://localhost:1313/ --appendPort=false
 
+# No dollar amounts in articles
+#
+# What a piece of work cost is stated as a share, a ratio or a token count,
+# never in dollars (issue #41). Before pushing, and in both workflows before
+# `hugo` builds:
+#
+#   python3 scripts/check_dollar_amounts.py
+#
+# It names the file and line of each `$` before a digit, and of each "USD" or
+# "dollars" next to a number, under content/. The few amounts that are not a
+# cost (a shopper's quoted query, catalogue prices, the share-options article)
+# are listed in scripts/dollar_amounts_allowed.txt with the reason for each;
+# a new article gets no entry. Its tests:
+#
+#   python3 -m unittest discover -s scripts -p 'test_*.py'
+
 # E-commerce demo assets
 #
 # The pages under /ecommerce-demo-assets/ are DERIVED, not written. The

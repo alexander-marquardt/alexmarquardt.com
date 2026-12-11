@@ -9,8 +9,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 import pr_measures  # noqa: E402
 
 
-def pr(additions, deletions, backport=False):
-    return {"additions": additions, "deletions": deletions, "backport": backport}
+def pr(additions, deletions):
+    return {"additions": additions, "deletions": deletions}
 
 
 class TestBackportTitle(unittest.TestCase):
@@ -23,10 +23,14 @@ class TestBackportTitle(unittest.TestCase):
         self.assertFalse(pr_measures.is_backport("Fix [3.14] docs"))
         self.assertFalse(pr_measures.is_backport("[docs] Fix a typo"))
 
+    def test_counts_only_the_bots_backport_titles(self):
+        titles = ["[3.14] gh-1: Fix (GH-2)", "[3.13] gh-1: Fix (GH-2)", "gh-3: Bump a pinned tool"]
+        self.assertEqual(pr_measures.count_backports(titles), 2)
+
 
 class TestSummarise(unittest.TestCase):
-    def test_counts_median_per_week_and_backports(self):
-        prs = [pr(10, 0), pr(100, 20, True), pr(300, 200), pr(1, 1, True), pr(50, 50)]
+    def test_counts_median_and_per_week(self):
+        prs = [pr(10, 0), pr(100, 20), pr(300, 200), pr(1, 1), pr(50, 50)]
         self.assertEqual(
             pr_measures.summarise(prs, "2026-10-01", "2026-10-31"),
             {
@@ -35,7 +39,6 @@ class TestSummarise(unittest.TestCase):
                 "merged": 5,
                 "per_week": 1,  # 5 / 31 days * 7 = 1.13
                 "median_changed_lines": 100,  # of 2, 10, 100, 120, 500
-                "backports": 2,
             },
         )
 

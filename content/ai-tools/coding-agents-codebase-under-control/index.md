@@ -69,7 +69,7 @@ That is far more than the 4,000-line query rewriter the project started from. It
 |---|---|
 | Merged pull requests, main repository, October 2026 | 1,652 (about 373 a week) |
 | Merged pull requests, all four repositories, ISO weeks 41–44 (5 October to 1 November) | 2,760 (about 690 a week) |
-| Merged pull requests, main repository, April to 8 November 2026 | 6,234: April 195, May 340, June 1,026, July 1,351, August 614, September 547, October 1,652, 1–8 November 509 |
+| Merged pull requests, main repository, April to 8 November 2026 | 6,235: April 195, May 340, June 1,026, July 1,351, August 614, September 547, October 1,652, 1–8 November 510 |
 | Lines added / deleted, main repository, October (excluding recorded data) | 1,189,000 / 348,000 |
 | Median pull request size, main repository, October | 492 changed lines (the 420 in [the companion article](/ai-tools/agent-fleet-token-efficiency/) is the median over all four repositories, weeks 41–45) |
 | Test functions, backend | 27,635 |

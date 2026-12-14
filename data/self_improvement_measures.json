@@ -1,0 +1,230 @@
+{
+ "command": "python3 scripts/self_improvement_measures.py --repo <owner/name> (once for each fleet repository) --orchestrator <the orchestration code's owner/name> --rulings <the orchestration repository's rulings file> --since 2026-04",
+ "fleet_merged_prs": {
+  "2026-04": 196,
+  "2026-05": 354,
+  "2026-06": 1089,
+  "2026-07": 1409,
+  "2026-08": 667,
+  "2026-09": 671,
+  "2026-10": 2822,
+  "2026-11": 4098,
+  "2026-12": 2381
+ },
+ "issues_by_origin": {
+  "2026-04": {
+   "first_day": "2026-04-01",
+   "issues": 4,
+   "last_day": "2026-04-30",
+   "maintainer": 0,
+   "no_source_line": 4,
+   "system": 0,
+   "system_channels": {
+    "agent": 0,
+    "coordinator": 0,
+    "flake": 0,
+    "follow_up": 0,
+    "gap": 0,
+    "merge_audit": 0,
+    "nightly": 0,
+    "other": 0,
+    "review_finding": 0
+   },
+   "system_share_of_labelled": null
+  },
+  "2026-05": {
+   "first_day": "2026-05-01",
+   "issues": 195,
+   "last_day": "2026-05-31",
+   "maintainer": 0,
+   "no_source_line": 195,
+   "system": 0,
+   "system_channels": {
+    "agent": 0,
+    "coordinator": 0,
+    "flake": 0,
+    "follow_up": 0,
+    "gap": 0,
+    "merge_audit": 0,
+    "nightly": 0,
+    "other": 0,
+    "review_finding": 0
+   },
+   "system_share_of_labelled": null
+  },
+  "2026-06": {
+   "first_day": "2026-06-01",
+   "issues": 1045,
+   "last_day": "2026-06-30",
+   "maintainer": 0,
+   "no_source_line": 1032,
+   "system": 13,
+   "system_channels": {
+    "agent": 0,
+    "coordinator": 0,
+    "flake": 0,
+    "follow_up": 0,
+    "gap": 0,
+    "merge_audit": 0,
+    "nightly": 0,
+    "other": 0,
+    "review_finding": 13
+   },
+   "system_share_of_labelled": 1.0
+  },
+  "2026-07": {
+   "first_day": "2026-07-01",
+   "issues": 1812,
+   "last_day": "2026-07-31",
+   "maintainer": 0,
+   "no_source_line": 1811,
+   "system": 1,
+   "system_channels": {
+    "agent": 0,
+    "coordinator": 0,
+    "flake": 0,
+    "follow_up": 0,
+    "gap": 0,
+    "merge_audit": 0,
+    "nightly": 0,
+    "other": 0,
+    "review_finding": 1
+   },
+   "system_share_of_labelled": 1.0
+  },
+  "2026-08": {
+   "first_day": "2026-08-01",
+   "issues": 1228,
+   "last_day": "2026-08-31",
+   "maintainer": 0,
+   "no_source_line": 1227,
+   "system": 1,
+   "system_channels": {
+    "agent": 0,
+    "coordinator": 0,
+    "flake": 0,
+    "follow_up": 0,
+    "gap": 0,
+    "merge_audit": 0,
+    "nightly": 0,
+    "other": 1,
+    "review_finding": 0
+   },
+   "system_share_of_labelled": 1.0
+  },
+  "2026-09": {
+   "first_day": "2026-09-01",
+   "issues": 1536,
+   "last_day": "2026-09-30",
+   "maintainer": 0,
+   "no_source_line": 1536,
+   "system": 0,
+   "system_channels": {
+    "agent": 0,
+    "coordinator": 0,
+    "flake": 0,
+    "follow_up": 0,
+    "gap": 0,
+    "merge_audit": 0,
+    "nightly": 0,
+    "other": 0,
+    "review_finding": 0
+   },
+   "system_share_of_labelled": null
+  },
+  "2026-10": {
+   "first_day": "2026-10-01",
+   "issues": 3328,
+   "last_day": "2026-10-31",
+   "maintainer": 0,
+   "no_source_line": 3310,
+   "system": 18,
+   "system_channels": {
+    "agent": 2,
+    "coordinator": 0,
+    "flake": 0,
+    "follow_up": 0,
+    "gap": 0,
+    "merge_audit": 0,
+    "nightly": 0,
+    "other": 4,
+    "review_finding": 12
+   },
+   "system_share_of_labelled": 1.0
+  },
+  "2026-11": {
+   "first_day": "2026-11-01",
+   "issues": 4256,
+   "last_day": "2026-11-30",
+   "maintainer": 404,
+   "no_source_line": 1805,
+   "system": 2047,
+   "system_channels": {
+    "agent": 12,
+    "coordinator": 943,
+    "flake": 61,
+    "follow_up": 453,
+    "gap": 378,
+    "merge_audit": 52,
+    "nightly": 94,
+    "other": 7,
+    "review_finding": 47
+   },
+   "system_share_of_labelled": 0.835
+  },
+  "2026-12": {
+   "first_day": "2026-12-01",
+   "issues": 2365,
+   "last_day": "2026-12-14",
+   "maintainer": 233,
+   "no_source_line": 548,
+   "system": 1584,
+   "system_channels": {
+    "agent": 23,
+    "coordinator": 807,
+    "flake": 44,
+    "follow_up": 231,
+    "gap": 265,
+    "merge_audit": 82,
+    "nightly": 79,
+    "other": 4,
+    "review_finding": 49
+   },
+   "system_share_of_labelled": 0.872
+  }
+ },
+ "measured_at": "2026-12-14T13:40:16Z",
+ "orchestrator_merged_prs": {
+  "2026-04": 0,
+  "2026-05": 0,
+  "2026-06": 0,
+  "2026-07": 0,
+  "2026-08": 0,
+  "2026-09": 0,
+  "2026-10": 305,
+  "2026-11": 1315,
+  "2026-12": 1077
+ },
+ "repositories": 8,
+ "rulings": {
+  "citations_by_month": {
+   "2026-07": 1,
+   "2026-08": 2,
+   "2026-09": 16,
+   "2026-10": 53,
+   "2026-11": 147,
+   "2026-12": 44
+  },
+  "commit": "39d61cd03f0caef4bb47ee76e16c227523bd4fce",
+  "first_ruled_by_month": {
+   "2026-07": 1,
+   "2026-08": 2,
+   "2026-09": 16,
+   "2026-10": 53,
+   "2026-11": 147,
+   "2026-12": 43
+  },
+  "rulings": 262,
+  "undated": 0
+ }
+}

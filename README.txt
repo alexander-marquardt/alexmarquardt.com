@@ -72,3 +72,19 @@
 # resolves; and the published image files are exactly the ones on disk, so a
 # page change cannot move an image. Both workflows run it -- the tests one on
 # every pull request, the deploy one before the artifact is uploaded.
+
+# Measured figures in the self-improvement article (data/self_improvement_measures.json)
+#
+# The "who does the work" figures of the article on an agent orchestrator that
+# improves itself (issue #47) are fields of data/self_improvement_measures.json:
+# the issues opened per month in the fleet's repositories by the origin their
+# Source: line names (the maintainer, the fleet's own channels, or no line),
+# the orchestration code's merged PRs per month against the whole fleet's, and
+# the maintainer's rulings by the month first ruled.
+# scripts/self_improvement_measures.py writes it from the GitHub API and the
+# rulings file; its docstring defines each field. The file holds aggregate
+# counts only: no issue title, number or body text, and no repository is
+# named. Re-record it with the command in its "command" field. Its counting is
+# pinned on fixed data by tests/test_self_improvement_measures.py:
+#
+#   python3 -m unittest discover -s tests

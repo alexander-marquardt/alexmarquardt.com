@@ -68,6 +68,44 @@ class TheShapesOfADollarAmount(unittest.TestCase):
                 self.assertEqual(self.amounts(line), [])
 
 
+class TheShapesOfATokenTotal(unittest.TestCase):
+    """The maintainer, 2026-12-19: "Even raw token counts, as that is easily
+    converted". A size per request or per run is fine, as long as the number of
+    requests is not given; a count tied to a period, or a total, is not."""
+
+    def totals(self, line: str) -> list[str]:
+        return check.token_totals(line)
+
+    def test_a_token_count_tied_to_a_period_or_a_total_is_refused(self):
+        for line in ("we used 40M tokens a week", "about 2 million tokens per day",
+                     "900k input tokens each month", "1.2M tokens in total",
+                     "weekly 40M tokens", "a total of 2 million tokens",
+                     "a week's 40M tokens", "3,000,000 cache-read tokens every week"):
+            with self.subTest(line=line):
+                self.assertTrue(self.totals(line))
+
+    def test_a_size_per_request_or_per_run_passes(self):
+        for line in ("median context per request fell from 218k to 101k tokens",
+                     "A basic plan run typically uses 200K-500K tokens",
+                     "At 150k tokens it adds a note", "a 500-token response to a 100k-token input",
+                     "tokens per changed line fell 3.3x", "the same weekly spend",
+                     "940 tokens"):
+            with self.subTest(line=line):
+                self.assertEqual(self.totals(line), [])
+
+    def test_a_token_total_in_content_fails_naming_file_and_line(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            page = root / "content" / "a" / "index.md"
+            page.parent.mkdir(parents=True)
+            page.write_text("context fell to 101k tokens\nthe fleet used 40M tokens a week\n", encoding="utf-8")
+            code, out = run("--content", str(root / "content"), "--allow", "")
+        self.assertEqual(code, 1)
+        self.assertIn("a/index.md:2:", out)
+        self.assertNotIn("a/index.md:1:", out)
+        self.assertIn("no token totals", out)
+
+
 class TheAllowlist(unittest.TestCase):
     def write(self, root: Path, name: str, text: str) -> Path:
         path = root / name

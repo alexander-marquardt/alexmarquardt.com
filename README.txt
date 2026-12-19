@@ -2,16 +2,19 @@
   rm -rf public/
   hugo server -D --baseURL http://localhost:1313/ --appendPort=false
 
-# No dollar amounts in articles
+# No dollar amounts and no token totals in articles
 #
-# What a piece of work cost is stated as a share or a ratio, never a raw count,
-# never in dollars (issue #41). Before pushing, and in both workflows before
+# What a piece of work cost is stated as a share or a ratio, never in dollars
+# and never as a token total (issue #41). The size of one request or one run in
+# tokens is fine, as long as the article never says exactly how many requests
+# or runs there were (the maintainer, 2026-12-19); review checks that part. Before pushing, and in both workflows before
 # `hugo` builds:
 #
 #   python3 scripts/check_dollar_amounts.py
 #
 # It names the file and line of each `$` before a digit, and of each "USD" or
-# "dollars" next to a number, under content/. The few amounts that are not a
+# "dollars" next to a number, and of each token count tied to a period or
+# stated as a total ("40M tokens a week", "a total of 2M tokens"), under content/. The few amounts that are not a
 # cost (a shopper's quoted query, catalogue prices, the share-options article)
 # are listed in scripts/dollar_amounts_allowed.txt with the reason for each;
 # a new article gets no entry. Its tests:

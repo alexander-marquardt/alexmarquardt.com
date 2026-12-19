@@ -1,7 +1,7 @@
 # Dollar amounts in content/ that scripts/check_dollar_amounts.py lets through (issue #41).
 #
 # The maintainer (2026-12-10): "Please don't put dollar amounts in the blog article."
-# What work cost is a share, a ratio or a token count. Each line below is an amount that is NOT
+# What work cost is a share or a ratio, never a raw count (maintainer, 2026-12-19). Each line below is an amount that is NOT
 # the cost of anything an article describes, and was on the site before the check existed.
 # A new article gets no entry here: rewrite the amount.
 #

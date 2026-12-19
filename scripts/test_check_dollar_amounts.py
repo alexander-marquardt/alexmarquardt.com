@@ -39,7 +39,7 @@ class TheIssueFixtures(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("index.md:7:", out)
         self.assertIn("$940", out)
-        self.assertIn("shares, ratios or token counts", out)
+        self.assertIn("a share or a ratio", out)
 
     def test_a_fixture_stating_a_third_of_spend_passes(self):
         code, out = run("--content", str(FIXTURES / "spend_as_share"), "--allow", "")

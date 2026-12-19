@@ -4,7 +4,7 @@
 
 # No dollar amounts in articles
 #
-# What a piece of work cost is stated as a share, a ratio or a token count,
+# What a piece of work cost is stated as a share or a ratio, never a raw count,
 # never in dollars (issue #41). Before pushing, and in both workflows before
 # `hugo` builds:
 #

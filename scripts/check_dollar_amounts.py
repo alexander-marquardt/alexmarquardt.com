@@ -4,8 +4,9 @@
     python3 scripts/check_dollar_amounts.py
 
 The maintainer (2026-12-10): "Please don't put dollar amounts in the blog
-article." What a piece of work cost is stated as a share, a ratio or a token
-count, never in dollars. This scans every Markdown file under ``content/`` and
+article." What a piece of work cost is stated as a share or a ratio, never in dollars
+and never as a raw token count (the maintainer, 2026-12-19: "Even raw token
+counts, as that is easily converted"). This scans every Markdown file under ``content/`` and
 fails on:
 
 * a ``$`` (or ``US$``) before a digit: ``$940``, ``$ 940``, ``$1.2M``;
@@ -54,7 +55,7 @@ AMOUNT = re.compile(
     )
 )
 
-ADVICE = "use shares, ratios or token counts instead (issue #41)"
+ADVICE = "state it as a share or a ratio instead (issue #41)"
 
 
 def dollar_amounts(line: str) -> list[str]:

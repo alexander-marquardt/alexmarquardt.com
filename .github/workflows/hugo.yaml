@@ -34,7 +34,7 @@ jobs:
         run: echo "version=$(cat .hugo-version)" >> "$GITHUB_OUTPUT"
 
       # Articles state no dollar amounts (issue #41): what work cost is a
-      # share, a ratio or a token count. Checked on the source, before the
+      # share or a ratio. Checked on the source, before the
       # build, so a refused amount is never built, let alone published.
       - name: Refuse dollar amounts in content
         run: python3 scripts/check_dollar_amounts.py

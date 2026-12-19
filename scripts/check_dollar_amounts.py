@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Refuse a dollar amount in the site's content (issue #41).
+"""Refuse a dollar amount or a token total in the site's content (issue #41).
 
     python3 scripts/check_dollar_amounts.py
 
@@ -12,6 +12,21 @@ fails on:
 * a ``$`` (or ``US$``) before a digit: ``$940``, ``$ 940``, ``$1.2M``;
 * ``USD``, ``dollar`` or ``dollars`` next to a number: ``940 USD``,
   ``USD 940``, ``2 million dollars``.
+
+It also fails on a **token total**: a token count tied to a period or stated
+as a total, which a reader can multiply by a price (the maintainer,
+2026-12-19: "Even raw token counts, as that is easily converted"):
+
+* a count followed by a period: ``40M tokens a week``, ``2 million tokens per
+  day``, ``900k input tokens each month``;
+* a period or "total" before a count: ``weekly 40M tokens``, ``a total of 2
+  million tokens``, ``1.2M tokens in total``.
+
+The size of one request or one run is allowed (``context fell from 218k to
+101k tokens``, ``a basic run uses 200K-500K tokens``), as long as the article
+never says exactly how many requests or runs there were. This check cannot see
+that second half; the maintainer's review of every article before it is
+published does.
 
 Each refusal names the file and line. A ``$`` with no digit after it
 (``$HOME``, ``$x$``) and the words with no number beside them pass.
@@ -55,7 +70,27 @@ AMOUNT = re.compile(
     )
 )
 
+_TOKENS = r"(?:(?:input|output|cache|cached|cache-read|cache-write|context|prompt)[ -])?(?i:tokens?)\b"
+_PERIOD = r"(?i:(?:per|a|an|each|every)\s+(?:day|week|month|year|quarter)|in\s+total|in\s+all|altogether)\b"
+_PERIOD_BEFORE = r"(?i:daily|weekly|monthly|yearly|annual|a\s+total\s+of|total(?:l?ing)?|(?:a|one)\s+(?:day|week|month|year)'s)"
+_TOKEN_COUNT = r"\b" + _NUMBER + _SCALE + r"\s*" + _TOKENS
+TOKEN_TOTAL = re.compile(
+    "|".join(
+        (
+            # 40M tokens a week, 2 million tokens per day, 1.2M tokens in total
+            _TOKEN_COUNT + r"(?:\s+[\w-]+){0,2}?\s+" + _PERIOD,
+            # weekly 40M tokens, a total of 2 million tokens, a week's 40M tokens
+            r"\b" + _PERIOD_BEFORE + r"(?:\s+[\w-]+){0,2}?\s+" + _NUMBER + _SCALE + r"\s*" + _TOKENS,
+        )
+    )
+)
+
 ADVICE = "state it as a share or a ratio instead (issue #41)"
+
+
+def token_totals(line: str) -> list[str]:
+    """Every token count on ``line`` tied to a period or stated as a total, as written."""
+    return [match.group(0).strip() for match in TOKEN_TOTAL.finditer(line)]
 
 
 def dollar_amounts(line: str) -> list[str]:
@@ -95,7 +130,7 @@ def scan(content: Path, entries: list[Entry]) -> list[str]:
     for file in sorted(content.rglob("*.md")):
         rel = file.relative_to(content).as_posix()
         for lineno, line in enumerate(file.read_text(encoding="utf-8").splitlines(), 1):
-            amounts = dollar_amounts(line)
+            amounts = dollar_amounts(line) + token_totals(line)
             if not amounts:
                 continue
             allowed = [entry for entry in entries if entry.allows(rel, line)]
@@ -104,7 +139,9 @@ def scan(content: Path, entries: list[Entry]) -> list[str]:
             if allowed:
                 continue
             shown = ", ".join(f'"{amount}"' for amount in amounts)
-            problems.append(f"{file}:{lineno}: dollar amount {shown}: articles state no dollar amounts; {ADVICE}")
+            problems.append(
+                f"{file}:{lineno}: cost figure {shown}: articles state no dollar amounts and no token totals; {ADVICE}"
+            )
     return problems
 
 
@@ -129,7 +166,7 @@ def main(argv: list[str] | None = None) -> int:
     if problems:
         print(f"check_dollar_amounts: {len(problems)} problem(s)")
         return 1
-    print(f"check_dollar_amounts: no dollar amount under {args.content}")
+    print(f"check_dollar_amounts: no dollar amount or token total under {args.content}")
     return 0
 
 

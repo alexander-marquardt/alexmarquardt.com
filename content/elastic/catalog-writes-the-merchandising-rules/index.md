@@ -41,7 +41,7 @@ trigger:
     # ... and the hyphenated and joined spellings of both
 ```
 
-When it fires, it filters to the **Olive oils** category and caps the price at $10. It works for exactly one phrase. `cheap rapeseed oil` needs another policy, and so does `cheap pasta`. Two different facts are mixed together in it. **Olive oil is a category** is a fact about the catalog. **Cheap means under $10 for olive oil** is a decision about the store. Only the second one needs a merchandiser.
+When it fires, it filters to the **Olive oils** category and caps the price at the store's figure for cheap olive oil. It works for exactly one phrase. `cheap rapeseed oil` needs another policy, and so does `cheap pasta`. Two different facts are mixed together in it. **Olive oil is a category** is a fact about the catalog. **Where cheap ends for olive oil** is a decision about the store. Only the second one needs a merchandiser.
 
 ## From a rule per word to a rule per shape
 
@@ -49,7 +49,7 @@ The change that removes most of the hand work is small to describe. A policy's t
 
 - `${BRAND}` stands for any brand the catalog carries.
 - `${CATEGORY}` stands for any word that names a category.
-- `${CURRENCY}` stands for an amount of money, such as `$50` or `5 dollars`.
+- `${CURRENCY}` stands for an amount of money, such as `$N`, where `N` is any number.
 - `${NUMBER}` and a fraction marker stand for `20`, `1,000` and `1/2`.
 - A unit vocabulary such as `${UNIT_LENGTH}` stands for `mm`, `in`, `inch` and `"`.
 
@@ -67,11 +67,11 @@ A word can be on more than one row, and the search then filters to all of them a
 
 ## 2. A grammar reads typed shapes
 
-Some of what shoppers type is not a word from any list. `m8 x 20`, `2 in long`, `1/2 inch` and `under $50` are **shapes**: a number, maybe a fraction, maybe a unit, maybe a currency sign, in an order that means something. A keyword rule cannot cover them, because the values are open-ended. No one writes a rule for every length.
+Some of what shoppers type is not a word from any list. `m8 x 20`, `2 in long`, `1/2 inch` and `under $N` are **shapes**: a number, maybe a fraction, maybe a unit, maybe a currency sign, in an order that means something. A keyword rule cannot cover them, because the values are open-ended. No one writes a rule for every length.
 
 PRISM reads these shapes with a small grammar made of markers:
 
-- **Pattern markers** recognize numbers, fractions and amounts of money. They honour the store's number format, so `1,000` is one number, and they accept spaced forms such as `$ 5`, and spelled ones such as `5 dollars` or `4 euro` once the store lists those words.
+- **Pattern markers** recognize numbers, fractions and amounts of money. They honour the store's number format, so `1,000` is one number, and they accept spaced forms such as `$ N`, and spelled ones such as `4 euro` once the store lists those words.
 - **Unit vocabularies** hold the spellings of each unit. `inch`, `in` and `"` all mean the inch; `mm` means the millimetre. Each spelling belongs to a unit code, and each code has an exact conversion factor, written as a fraction rather than a float, so `1/2 inch` converts to exactly 12.7 mm.
 - **One policy per shape** combines them. Its trigger accepts either notation (`12.7 mm` or `1/2"`). Its action becomes a range filter on the attribute, in the unit the catalog stores, whatever unit the shopper typed.
 
@@ -93,7 +93,7 @@ Removing `Chocolate` from the brands takes one click. It needs no reindex and no
 
 **Adding a synonym.** A shopper who types `cup` usually wants mugs too. The merchandiser adds `cup` to the Mugs row. A search that selects that row then searches all of the row's words, so `cup` also finds products named `mug`, and a product that says `cup` is still boosted. The direction is part of the decision. Putting `aqua` on the Blue row makes `aqua` find blue products, but `blue` does not find aqua ones. For a two-way synonym, the merchandiser adds each word to the other's row.
 
-**Deciding what cheap means.** Cheap is a business decision, not a catalog fact. It is also rarely one number for a whole store: the demo's policies cap cheap olive oil at $10 and cheap chocolate at $2. So the merchandiser still decides a threshold for each category, or group of categories, where cheap should mean something, and writes it as a policy. What the vocabulary takes over is the other half of the policy, the fact that `olive oil` names a category. A store whose prices sit in a narrow range could go further and write a single policy that reads `cheap` alone and caps the price, whatever category the vocabulary reads in the rest of the query. The demo has no such policy.
+**Deciding what cheap means.** Cheap is a business decision, not a catalog fact. It is also rarely one number for a whole store: the demo's price cap for cheap chocolate is one fifth of its cap for cheap olive oil. So the merchandiser still decides a threshold for each category, or group of categories, where cheap should mean something, and writes it as a policy. What the vocabulary takes over is the other half of the policy, the fact that `olive oil` names a category. A store whose prices sit in a narrow range could go further and write a single policy that reads `cheap` alone and caps the price, whatever category the vocabulary reads in the rest of the query. The demo has no such policy.
 
 Before saving a word, the merchandiser can preview a search with it. A saved word is rebuilt straight away on the engine that saved it, so the next search reads it, and other engines pick it up at their next check for changes.
 
@@ -138,7 +138,7 @@ Screenshots of each example, before and after, follow in a later revision of thi
 
 - **Before:** the policy shown above, one per product type, each with its own price cap.
 - **From the catalog:** `olive oil` reads as the Olive oils category.
-- **Left for the merchandiser:** one decision, that cheap means under $10 for olive oil. Another category needs its own threshold, as chocolate does at $2, but not its own rule for what the category is called.
+- **Left for the merchandiser:** one decision, the price below which olive oil counts as cheap. Another category needs its own threshold, as chocolate does, but not its own rule for what the category is called.
 
 ### `cup`
 
@@ -178,20 +178,20 @@ The PRISM series on Elasticsearch Labs:
 
 - Governance is the decision layer upstream of retrieval: it classifies intent, applies constraints and routes to lexical, semantic or hybrid retrieval, producing a governed retrieval plan. ([1](https://www.elastic.co/search-labs/blog/ecommerce-search-governance-improve-retrieval))
 - Hard-coded if-then statements and regexes in application code do not scale; "the bottleneck isn't the engine; it's the operating model". ([1](https://www.elastic.co/search-labs/blog/ecommerce-search-governance-improve-retrieval))
-- Head and tail query examples: `oranges`, `air max 270`, `iPhone 15 Pro`, `fruit high in vitamin C under $4`. ([1](https://www.elastic.co/search-labs/blog/ecommerce-search-governance-improve-retrieval))
+- Head and tail query examples: `oranges`, `air max 270`, `iPhone 15 Pro`, `fruit high in vitamin C` with a price ceiling. ([1](https://www.elastic.co/search-labs/blog/ecommerce-search-governance-improve-retrieval))
 - Policies live in their own index and are matched with the percolator. ([3](https://www.elastic.co/search-labs/blog/ecommerce-search-governance-control-plane-architecture))
 - Matched policies apply as a cascade in priority order. Conflicts resolve per field as a hard filter or a soft boost (override, restrict, merge), and consumed phrases are tracked. ([3](https://www.elastic.co/search-labs/blog/ecommerce-search-governance-control-plane-architecture))
-- Cheap chocolate (a $2 cap) and Christmas chocolate (a $7 cap, advent calendars boosted) as policy examples. ([3](https://www.elastic.co/search-labs/blog/ecommerce-search-governance-control-plane-architecture))
+- Cheap chocolate (a price cap) and Christmas chocolate (a cap 3.5 times as high, advent calendars boosted) as policy examples. ([3](https://www.elastic.co/search-labs/blog/ecommerce-search-governance-control-plane-architecture))
 - A merchandiser authors a policy in Studio: one literal phrase per policy, such as `oranges` filtered to Fruits, wrapped in start and end tokens so `orange marmalade` does not fire it. ([4](https://www.elastic.co/search-labs/blog/elasticsearch-percolator-search-governance))
 - The policy index mapping (`percolator`, `query`, `query.stemmed`, `rule_type`, `rule_args`, `priority`, `enabled`), and `olive oil` matched on the stemmed field. ([4](https://www.elastic.co/search-labs/blog/elasticsearch-percolator-search-governance))
-- Variable patterns, such as `under $4` containing a currency value, are mentioned as possible but not shown. ([4](https://www.elastic.co/search-labs/blog/elasticsearch-percolator-search-governance))
+- Variable patterns, such as an `under` phrase containing a currency value, are mentioned as possible but not shown. ([4](https://www.elastic.co/search-labs/blog/elasticsearch-percolator-search-governance))
 
 None of the three covers vocabularies extracted from the catalog, brand recognition, unit parsing or markers such as `${BRAND}`. That is this article's own ground.
 
 **To verify on the demo before publishing:**
 
 - `steak` with policies off filters to a Meat category row, and which row carries the word.
-- `olive oil` with policies off reads as the Olive oils category, and the served demo's `cheap` policies are still the two per-phrase ones in PRISM's policy set (olive oil at $10, chocolate at $2).
+- `olive oil` with policies off reads as the Olive oils category, and the served demo's `cheap` policies are still the two per-phrase ones in PRISM's policy set (the chocolate cap one fifth of the olive oil cap).
 - `nuts` and `hex nuts` still filter to both categories. The result described above was measured on 2026-11-08, and a word's meaning can now be narrowed by a clue in the product title, so `hex nuts` may no longer keep both.
 - `m8 x 20 socket cap screw` reads the thread size and the length as described, on the industrial persona.
 - The `cup` synonym is on the Mugs row of the persona the screenshot uses.

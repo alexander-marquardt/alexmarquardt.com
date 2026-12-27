@@ -51,8 +51,8 @@
    "required": false
   }
  ],
- "main_head": "e5c94dc59ec1193f9770ff959c0b1f0e91094b99",
- "measured_at": "2026-11-19T21:40:17Z",
+ "main_head": "fc203b493ce6a6ac0a726dde7b1b0f1e5bc07c8c",
+ "measured_at": "2026-12-27T04:29:59Z",
  "red": [
   {
    "hours_red": 1.0,
@@ -61,22 +61,52 @@
    "week": "2026-W44"
   },
   {
-   "hours_red": 58.0,
+   "hours_red": 55.4,
    "median_red_to_green_minutes": 139,
    "spells": 17,
    "week": "2026-W45"
   },
   {
-   "hours_red": 67.9,
+   "hours_red": 65.4,
    "median_red_to_green_minutes": 133,
    "spells": 21,
    "week": "2026-W46"
   },
   {
-   "hours_red": 14.8,
-   "median_red_to_green_minutes": 111,
-   "spells": 7,
+   "hours_red": 21.2,
+   "median_red_to_green_minutes": 88,
+   "spells": 12,
    "week": "2026-W47"
+  },
+  {
+   "hours_red": 20.0,
+   "median_red_to_green_minutes": 55,
+   "spells": 10,
+   "week": "2026-W48"
+  },
+  {
+   "hours_red": 31.9,
+   "median_red_to_green_minutes": 59,
+   "spells": 19,
+   "week": "2026-W49"
+  },
+  {
+   "hours_red": 41.8,
+   "median_red_to_green_minutes": 28,
+   "spells": 29,
+   "week": "2026-W50"
+  },
+  {
+   "hours_red": 33.3,
+   "median_red_to_green_minutes": 26,
+   "spells": 19,
+   "week": "2026-W51"
+  },
+  {
+   "hours_red": 35.7,
+   "median_red_to_green_minutes": 32,
+   "spells": 25,
+   "week": "2026-W52"
   }
  ],
  "rounds": [
@@ -93,13 +123,44 @@
    "week": "2026-W46"
   },
   {
-   "fix_rounds": 153,
-   "fix_rounds_per_pr": 0.86,
-   "merged_prs": 178,
+   "fix_rounds": 517,
+   "fix_rounds_per_pr": 1.23,
+   "merged_prs": 420,
    "week": "2026-W47"
+  },
+  {
+   "fix_rounds": 438,
+   "fix_rounds_per_pr": 1.27,
+   "merged_prs": 344,
+   "week": "2026-W48"
+  },
+  {
+   "fix_rounds": 599,
+   "fix_rounds_per_pr": 1.78,
+   "merged_prs": 336,
+   "week": "2026-W49"
+  },
+  {
+   "fix_rounds": 491,
+   "fix_rounds_per_pr": 0.96,
+   "merged_prs": 510,
+   "week": "2026-W50"
+  },
+  {
+   "fix_rounds": 358,
+   "fix_rounds_per_pr": 0.65,
+   "merged_prs": 547,
+   "week": "2026-W51"
+  },
+  {
+   "fix_rounds": 365,
+   "fix_rounds_per_pr": 0.86,
+   "merged_prs": 422,
+   "week": "2026-W52"
   }
  ],
  "unmeasured": {
+  "fix_rounds_queued_by_a_review": "the job log replaces the reason a fix was queued with the reason it ended, so rounds after a reviewer's block are not told apart",
   "real_share_of_review_findings": "the job log records that a fix was pushed, not whether each finding was real",
   "whole_suite_coverage": "the PR-side test job applies the floor to changed lines only and says the whole-suite floor runs post-merge; its total is not read here yet"
  },
@@ -172,8 +233,8 @@
    "main_repairs": null,
    "main_repairs_per_100": null,
    "merged_prs": 223,
-   "reverts": 1,
-   "reverts_per_100": 0.45,
+   "reverts": 2,
+   "reverts_per_100": 0.9,
    "week": "2026-W23"
   },
   {
@@ -228,16 +289,16 @@
    "main_repairs": null,
    "main_repairs_per_100": null,
    "merged_prs": 446,
-   "reverts": 0,
-   "reverts_per_100": 0.0,
+   "reverts": 1,
+   "reverts_per_100": 0.22,
    "week": "2026-W30"
   },
   {
    "main_repairs": null,
    "main_repairs_per_100": null,
    "merged_prs": 186,
-   "reverts": 0,
-   "reverts_per_100": 0.0,
+   "reverts": 1,
+   "reverts_per_100": 0.54,
    "week": "2026-W31"
   },
   {
@@ -340,8 +401,8 @@
    "main_repairs": 19,
    "main_repairs_per_100": 6.71,
    "merged_prs": 283,
-   "reverts": 0,
-   "reverts_per_100": 0.0,
+   "reverts": 1,
+   "reverts_per_100": 0.35,
    "week": "2026-W44"
   },
   {
@@ -363,10 +424,50 @@
   {
    "main_repairs": 0,
    "main_repairs_per_100": 0.0,
-   "merged_prs": 178,
+   "merged_prs": 420,
    "reverts": 0,
    "reverts_per_100": 0.0,
    "week": "2026-W47"
+  },
+  {
+   "main_repairs": 2,
+   "main_repairs_per_100": 0.58,
+   "merged_prs": 344,
+   "reverts": 1,
+   "reverts_per_100": 0.29,
+   "week": "2026-W48"
+  },
+  {
+   "main_repairs": 6,
+   "main_repairs_per_100": 1.79,
+   "merged_prs": 336,
+   "reverts": 1,
+   "reverts_per_100": 0.3,
+   "week": "2026-W49"
+  },
+  {
+   "main_repairs": 5,
+   "main_repairs_per_100": 0.98,
+   "merged_prs": 510,
+   "reverts": 1,
+   "reverts_per_100": 0.2,
+   "week": "2026-W50"
+  },
+  {
+   "main_repairs": 3,
+   "main_repairs_per_100": 0.55,
+   "merged_prs": 547,
+   "reverts": 2,
+   "reverts_per_100": 0.37,
+   "week": "2026-W51"
+  },
+  {
+   "main_repairs": 6,
+   "main_repairs_per_100": 1.42,
+   "merged_prs": 422,
+   "reverts": 0,
+   "reverts_per_100": 0.0,
+   "week": "2026-W52"
   }
  ]
 }

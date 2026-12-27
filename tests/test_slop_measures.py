@@ -2,7 +2,9 @@
 
 Run: python3 -m unittest discover -s tests
 """
+import json
 import os
+import sqlite3
 import sys
 import unittest
 
@@ -46,9 +48,67 @@ class WeeklyTest(unittest.TestCase):
         self.assertEqual([r["merged_prs"] for r in rows], [1, 0, 1])
         self.assertIsNone(rows[1]["reverts_per_100"])
 
+    def test_a_revert_is_counted_in_each_form_its_subject_takes(self):
+        for subject in (
+            'Revert "feat(engine): a thing (#10)" (#11)',
+            "revert: restore the arrows (#11)",
+            "revert(config): restore the old type (#11)",
+            "fix(main-red): revert #10 (#11)",
+            "fix(main-red): revert #10, feat(engine): a thing (#9) (#11)",
+            "fix(product): the menu no longer re-runs the search (revert #10) (#11)",
+            "Fix #9: drop the source branch (revert #10 button outline) (#11)",
+            "fix(engine,studio)!: revert the hidden policy (#9) (#11)",
+            "ci: revert the image pin to 95991d6 (#11)",
+        ):
+            with self.subTest(subject):
+                self.assertEqual(sm.weekly([(W42, subject)], now=W42)[0]["reverts"], 1)
+
+    def test_a_subject_that_only_speaks_of_reverts_is_not_one(self):
+        for subject in (
+            "feat(ci): the revert safeguards, each with a planted test (#11)",
+            "feat(engine): a policy's history and its revert (#9) (#11)",
+            "fix(ui): route the pick so a change-and-revert clears both lanes (refs #9) (#11)",
+            "ci(ci): a reverted pin passes when the pull request names the branch (#9) (#11)",
+            "fix(contract): a pure git revert of merged PRs passes the gate (#9) (#11)",
+        ):
+            with self.subTest(subject):
+                self.assertEqual(sm.weekly([(W42, subject)], now=W42)[0]["reverts"], 0)
+
+
+def fleet_db(jobs=(), spells=(), main_red=None):
+    """An in-memory work.db holding the columns the script reads."""
+    db = sqlite3.connect(":memory:")
+    db.execute("create table job (repo text, number integer, kind text, state text, outcome text, created text)")
+    db.execute("create table red_spell (repo text, since text, ended text not null)")
+    db.execute("create table setting (key text primary key, value text)")
+    db.executemany("insert into job values (?,?,?,?,?,?)", jobs)
+    db.executemany("insert into red_spell values (?,?,?)", spells)
+    if main_red is not None:
+        db.execute("insert into setting values ('main_red', ?)", (json.dumps(main_red),))
+    return db
+
 
 class RedTest(unittest.TestCase):
-    def test_hours_are_split_at_the_week_boundary_and_an_open_spell_runs_to_now(self):
+    ENDED = ("2026-10-20T10:00:00Z", "2026-10-20T10:30:00Z")
+
+    def test_the_spells_read_are_the_repository_s_ended_ones_and_the_one_still_open(self):
+        db = fleet_db(spells=[("o/main", *self.ENDED), ("o/other", "2026-10-20T11:00:00Z", "2026-10-20T12:00:00Z")],
+                      main_red={"o/main": {"since": "2026-10-21T12:00:00Z", "fails": ["test"]},
+                                "o/other": {"since": "2026-10-21T13:00:00Z", "fails": ["test"]}})
+        self.assertEqual(sm.red_spells(db, "o/main"), [self.ENDED, ("2026-10-21T12:00:00Z", None)])
+
+    def test_a_green_main_has_no_open_spell(self):
+        for main_red in (None, {}, {"o/main": {}}, {"o/main": {"since": "2026-10-21T12:00:00Z", "fails": []}}):
+            with self.subTest(main_red):
+                db = fleet_db(spells=[("o/main", *self.ENDED)], main_red=main_red)
+                self.assertEqual(sm.red_spells(db, "o/main"), [self.ENDED])
+
+    def test_hours_two_spells_share_count_once(self):
+        spells = [("2026-10-20T10:00:00Z", "2026-10-20T12:00:00Z"), ("2026-10-20T11:00:00Z", "2026-10-20T13:00:00Z")]
+        self.assertEqual(sm.red_weekly(spells, sm._epoch("2026-10-20T15:00:00Z")), [
+            {"week": "2026-W43", "hours_red": 3.0, "spells": 2, "median_red_to_green_minutes": 120}])
+
+    def test_hours_are_split_at_the_week_boundary_and_an_open_spell_runs_to_now_outside_the_median(self):
         spells = [
             ("2026-10-18T23:00:00Z", "2026-10-19T01:00:00Z"),  # Sunday 23:00 to Monday 01:00: 1 h each side
             ("2026-10-20T10:00:00Z", "2026-10-20T10:30:00Z"),
@@ -57,11 +117,31 @@ class RedTest(unittest.TestCase):
         now = sm._epoch("2026-10-21T15:00:00Z")
         self.assertEqual(sm.red_weekly(spells, now), [
             {"week": "2026-W42", "hours_red": 1.0, "spells": 1, "median_red_to_green_minutes": 120},
-            {"week": "2026-W43", "hours_red": 4.5, "spells": 2, "median_red_to_green_minutes": 105},
+            {"week": "2026-W43", "hours_red": 4.5, "spells": 2, "median_red_to_green_minutes": 30},
         ])
 
 
 class RoundsTest(unittest.TestCase):
+    def test_a_round_is_a_done_fix_job_of_the_repository_that_ended_pushed(self):
+        at = "2026-10-20T10:00:00Z"
+        db = fleet_db(jobs=[
+            ("o/main", 10, "fix", "done", "pushed", at),
+            ("o/main", 10, "fix", "done", "pushed", at),
+            ("o/main", 12, "fix", "done", "pushed", at),
+            ("o/main", 10, "fix", "done", "nothing_to_do", at),
+            ("o/main", 10, "fix", "failed", "pushed", at),
+            ("o/main", 10, "rebase", "done", "pushed", at),
+            ("o/other", 10, "fix", "done", "pushed", at),
+        ])
+        self.assertEqual(sm.pushed_fix_rounds(db, "o/main"), {10: 2, 12: 1})
+
+    def test_the_log_starts_at_the_repository_s_first_job(self):
+        db = fleet_db(jobs=[("o/main", 1, "review", "done", "verdict", "2026-10-20T10:00:00Z"),
+                            ("o/main", 1, "fix", "done", "pushed", "2026-10-21T10:00:00Z"),
+                            ("o/other", 1, "fix", "done", "pushed", "2026-10-01T10:00:00Z")])
+        self.assertEqual(sm.log_start(db, "o/main"), sm._epoch("2026-10-20T10:00:00Z"))
+        self.assertIsNone(sm.log_start(fleet_db(), "o/main"))
+
     def test_a_week_the_log_does_not_cover_from_its_monday_is_left_out(self):
         log_start = W42 + 1 * DAY
         rows = sm.rounds_weekly(COMMITS, {10: 3, 13: 1, 17: 2, 99: 5}, log_start, now=W42 + 8 * DAY)

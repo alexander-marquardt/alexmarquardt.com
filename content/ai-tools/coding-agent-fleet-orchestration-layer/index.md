@@ -6,14 +6,14 @@ draft: true
 slug: coding-agent-fleet-orchestration-layer
 tags: ["ai", "agents", "developer-tooling", "claude", "engineering-productivity"]
 categories: ["AI-Assisted Development"]
-description: "The machinery that lets a fleet of coding agents, up to fourteen at a time, work on the same repositories at once: a development loop in which every failure becomes an issue, a scheduler in code that hands out the work, and the parts each added after a failure at scale: lanes, hot-file splits, a merge train, CI run as a capacity problem, and self-healing. Each part comes with one measured number."
+description: "The machinery that lets a fleet of coding agents, up to fourteen at a time, work on the same repositories at once: a development loop in which every failure becomes an issue, a scheduler in code that hands out the work, and the parts each added after a failure at scale: lanes, hot-file splits, a merge train, CI run as a capacity problem, self-healing, and changing the orchestrator itself. Each part comes with one measured number, and the article ends on where the value of such a fleet lies."
 ---
 
 In one week in November, 55 pull requests conflicted on the same file. Each conflict cost a rebase, a fresh CI run and often another review, and the rebased PR could conflict again before it merged. Nobody had done anything wrong: about ten coding agents were working at once on average that week, and they shared that file. This article is about the machinery that lets a fleet of agents work on the same repositories without trampling each other.
 
 The repositories are an e-commerce search solution, its data and demo repositories, the orchestration code itself, and the repository of this blog, which took a few jobs and no merges in the week; the agents are Claude Code sessions. Almost every part of the machinery exists because a specific failure happened at scale, one any team hits once many people change the same few files at once. After a description of the loop as a whole, each part except the short one on CI is laid out the same way: the failure that made it necessary, the mechanism that answers it, and one number from the fleet's own records, reported as it is.
 
-Unless a section says otherwise, the numbers cover the seven days from 27 November to 4 December 2026. In that week about 1,170 pull requests merged across the repositories (GitHub's merge history, 27 November 00:00 UTC to 4 December 00:00 UTC). Most of the work was on the machinery itself: **about 690 of those merges (59%) and about half of the agent jobs were on the orchestration code's own repository**, the most active of the seven. The rest, about 480 merges, went to the product (about 230) and its data and demo repositories (about 250). The fleet runs up to fourteen agents at once; over the week it averaged about eight, and it was at fourteen or more about 1% of the time.
+Unless a section says otherwise, the numbers cover the seven days from 27 November to 4 December 2026. In that week about 1,170 pull requests merged across the repositories (GitHub's merge history, 27 November 00:00 UTC to 4 December 00:00 UTC). Most of the work was on the machinery itself: **about 690 of those merges (59%) and about half of the agent jobs were on the orchestration code's own repository**, the most active of the seven. The rest, about 480 merges, went to the product (about 230) and its data and demo repositories (about 250). The fleet has fourteen slots, each one agent allowed to run at a time; over the week it averaged about eight running agents, and all fourteen slots were in use about 1% of the time.
 
 Two earlier articles covered [the guardrails that keep a codebase sound at 1,600 merged PRs a month](/ai-tools/coding-agents-codebase-under-control/) and [how the same work came to cost a third of the tokens](/ai-tools/agent-fleet-token-efficiency/).
 
@@ -32,14 +32,13 @@ Every change, whatever its size, goes through the same loop:
 5. **A reviewer agent**, told to look for reasons *not* to merge, reads the PR at its latest commit. A defect sends the PR back to an implementing agent for a *fix round*.
 6. **Merge**, without a person pressing a button.
 
-Two rules turn this from a pipeline into a loop. First, **every failure becomes an issue**: a red main (the main branch failing its tests), a flaky test, a stalled job, a check that refused something it should have let through. That issue goes through the same loop as any feature. Second, **the loop is run by code, not by a model.** A scheduler, plain Python over one SQLite table of jobs, ends the jobs whose processes have exited, picks new work by fixed rules, and starts an agent for each free slot. A slot is one agent allowed to run at a time: today there are ten work slots and four review slots.
+**The loop is run by code, not by a model.** A scheduler, plain Python over one SQLite table of jobs, ends the jobs whose processes have exited, picks new work by fixed rules, and starts an agent for each free slot: today there are ten work slots and four review slots. A rule in code makes the same choice from the same state every time, can be tested on fixed data, and spends no tokens; the [token article](/ai-tools/agent-fleet-token-efficiency/) showed what that did to cost.
 
-A rule in code makes the same choice from the same state every time, can be tested on fixed data, and spends no tokens; the [token article](/ai-tools/agent-fleet-token-efficiency/) showed what that did to cost.
+What code cannot decide goes to **a coordinator agent**, which finds the cause of whatever is stuck or keeps failing, and to **the maintainers**, who set the direction and make the rulings: short written decisions on how much of the fleet each area gets and how it works. Failures enter the same loop as features: a red main (the main branch failing its tests), a flaky test or a stalled job becomes an issue.
 
-Above the scheduler sit two roles that code cannot fill:
-
-- **A coordinator agent** watches the fleet through an hourly digest. When something is stuck or keeps failing, it does not just restart it: it asks why, five times, each answer citing evidence (a log line, a commit, a query). A cause counts as found only when its fix prevents the whole class of failure, and that fix becomes an issue like any other.
-- **Human direction.** The maintainers set the direction and make the rulings. A ruling is a short written decision: how much of the fleet each area gets, or how the fleet works ("a failure is diagnosed before it is mitigated"). A ruling lands as a reviewed change to one file, and retires once code enforces it.
+<!-- Self-improvement link: unhide once the self-improvement article is published, and point it at its URL.
+How that lets the fleet repair and re-tune its own machinery is the subject of [an article of its own](/ai-tools/SELF-IMPROVEMENT-SLUG/).
+-->
 
 <!-- Five-whys link: unhide once the five-whys article is published, and point it at its URL.
 How the coordinator runs the five whys is the subject of [a companion article](/ai-tools/FIVE-WHYS-SLUG/).
@@ -72,7 +71,9 @@ That is between six and seven agent jobs per merged PR, and only one in four sta
 
 A few kinds of work go ahead of the draw: a red main, a fix that unblocks other work, work a scheduled demo depends on. Every hour the scheduler reports the lanes that got less than half their share, and why it skipped each ready issue in them.
 
-**The number.** Everything that goes ahead of the draw is capacity the weights never see, and priority numbers drift up. The scheduler's allocation record starts on 28 November. Of the **1,765 implementation jobs it holds up to 4 December, only 381 (22%) were chosen by the plain lane draw**; 840 (48%) were at the highest priority level, and the rest were continuations, emergencies and hand-started work. When most of the work skips the weights, the weights stop steering: this part did not work as built. A ruling on 1 December restricted the bypass to the highest priority level, and a starved lane now gets its allocation fixed, never a higher priority number. It is too recent to have a number.
+**The number.** Everything that goes ahead of the draw is capacity the weights never see, and priority numbers drift up. The scheduler's allocation record starts on 28 November. Of the **1,765 implementation jobs it holds up to 4 December, only 381 (22%) were chosen by the plain lane draw**; the other 78% went around it. Of the jobs, 840 (48%) were at the highest priority level; continuations, emergencies and hand-started work, some of it at that level too, make up the rest. When most of the work skips the weights, the weights stop steering: this part did not work as built. A ruling on 1 December restricted the bypass to the highest priority level, and a starved lane now gets its allocation fixed, never a higher priority number. It is too recent to have a number.
+
+The share itself can also be measured wrongly. On 10 December, after the week measured here, a lane with a target of 20% and 13 issues ready got none of 24 picks in 11 hours. The scheduler read each lane's share over a fixed window of about 34 hours, and a burst of work from before the lane's weight was raised was still inside it. The first fix was a share that fades, the idea behind a Unix load average: an hour of work counts half as much three hours later, and the fade is the same for every lane, because fading by weight would bias the split.
 
 ## Hot-file splits: when every PR touches the same file
 
@@ -130,6 +131,33 @@ This is the part with the least evidence so far, so it gets one paragraph. Once 
 - **The coordinator asks the five whys** of each new kind of failure, and the answer becomes an issue for code that prevents it.
 
 **The number.** In the week, the scheduler stopped and rethought **380 stalled jobs**, and code tied the failures that kept repeating across PRs to **about 17 issues, one per cause**. Since 7 November it has filed 18 issues for flaky tests, and 16 of those tests are fixed. Each of those issues, once fixed, removes one kind of failure from the agents' workload.
+
+## Changing the orchestrator without breaking it
+
+**The failure.** A bad change to the product breaks the product. A bad change to the scheduler breaks the thing that would merge and deploy the fix. With more than half of the week's merges on the orchestration code, that is a daily risk, and tests do not remove it. On 27 November a new cleanup step passed its tests, which always handed it the current time. The live loop hands it nothing and expects the step to read the clock, so it failed on every pass.
+
+**The mechanism.** Each check assumes that the one before it missed something:
+
+- **Before the push**, an agent runs a precheck that applies the repository's own gates to its change, so a refusal reaches the agent while it can still fix it.
+- **After a deploy**, a self-check runs the scheduler's main steps once against a copy of its state, with every write outside that copy refused. It then watches the live loop for steps that fail and for merges that stop.
+- **If a check fails, the deploy is rolled back** to the last good commit, without a person. The program that does it runs from its own copy of the code, so it still works when the new scheduler cannot start.
+- **A drill proves it.** On 21 November a planted failure was deployed on purpose, and it was rolled back.
+
+**The number.** In the week, **231 deploys were judged and 2 were rolled back: one rightly, one wrongly**. The right one was the cleanup step, caught within minutes, though nine good merges that shipped with it came off too. In the wrong one, merges had stopped during a GitHub incident and a hold on a red main, before the deploy that was blamed for it. That is the one rollback in the fast-mode table above. An automatic rollback needs the same doubt as any other check: it has to ask whether the trouble began before the change.
+
+## Where the value of a fleet like this lies
+
+Not in the number of merged PRs. Many of those PRs are small, and some are churn. In December a vulnerability scanner reported 12 problems in third-party packages that had no published fix, and the fleet answered with 16 PRs, rebasing on each other, for something no PR could solve. What ended it was a rule: such a finding blocks a release to a client, not the day's work.
+
+The value is in three other places:
+
+- **Knowing where it breaks.** How to share out the work, gate it, merge it and recover, and how each of those fails at this scale, is something few teams have had to learn yet. Any team that runs many agents in parallel will meet the same problems.
+- **Leverage on the product.** The maintainers can take on a product broader than they could build by hand, because their time goes into direction and rulings.
+- **The failures, written down.** The parts that did not work as built, the weights that stopped steering and the rollback that blamed the wrong deploy, are the ones another team can use most.
+
+One more from December belongs on that list. An issue said that the maintainer had to approve its test results before the merge. The PR went green and merged, because nothing read that line, and the question went unseen for 26 hours. The fix is a hold that code enforces. A rule that lives only in a model's memory fails silently: make it code, or make it expire.
+
+**The number.** The measure that decides whether this is worth it is product capability shipped per unit of spend, and within it the share the machine spends on maintaining itself. In the week, **46% of the spend on agent jobs went to the orchestration code's own repository**. The aim is 10 to 15%, with the product lanes getting the shares they were given. It is not there yet.
 
 ## What carries over to a human team
 

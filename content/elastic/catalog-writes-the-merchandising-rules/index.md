@@ -41,7 +41,7 @@ trigger:
     # ... and the hyphenated and joined spellings of both
 ```
 
-When it fires, it filters to the **Olive oils** category and caps the price at $10. It works for exactly one phrase. `cheap rapeseed oil` needs another policy, and so does `cheap pasta`. Two different facts are mixed together in it. **Olive oil is a category** is a fact about the catalog. **Cheap means under $10 here** is a decision about the store. Only the second one needs a merchandiser.
+When it fires, it filters to the **Olive oils** category and caps the price at $10. It works for exactly one phrase. `cheap rapeseed oil` needs another policy, and so does `cheap pasta`. Two different facts are mixed together in it. **Olive oil is a category** is a fact about the catalog. **Cheap means under $10 for olive oil** is a decision about the store. Only the second one needs a merchandiser.
 
 ## From a rule per word to a rule per shape
 
@@ -53,7 +53,7 @@ The change that removes most of the hand work is small to describe. A policy's t
 - `${NUMBER}` and a fraction marker stand for `20`, `1,000` and `1/2`.
 - A unit vocabulary such as `${UNIT_LENGTH}` stands for `mm`, `in`, `inch` and `"`.
 
-When a shopper searches, the search layer finds the spans of the query that belong to a vocabulary and puts the marker in their place before the policies are matched. A single policy whose trigger reads `${BRAND}` and whose action filters on the brand that was typed then does the work of one rule per brand. On the grocery demo, the brand vocabulary holds **35,560** values, all extracted from the catalog's brand field. Written as one rule per brand, that is tens of thousands of rules. With a marker, it is one policy.
+When a shopper searches, the search layer finds the spans of the query that belong to a vocabulary and puts the marker in their place before the policies are matched. A single policy whose trigger reads `${BRAND}` and whose action filters on the brand that was typed then does the work of one rule per brand. On the grocery demo, the brand vocabulary held **35,560** values on 7 September 2026, all extracted from the catalog's brand field. Written as one rule per brand, that is tens of thousands of rules. With a marker, it is one policy.
 
 The question then becomes where the vocabularies come from. In PRISM, the answer is the catalog itself.
 
@@ -93,15 +93,15 @@ Removing `Chocolate` from the brands takes one click. It needs no reindex and no
 
 **Adding a synonym.** A shopper who types `cup` usually wants mugs too. The merchandiser adds `cup` to the Mugs row. A search that selects that row then searches all of the row's words, so `cup` also finds products named `mug`, and a product that says `cup` is still boosted. The direction is part of the decision. Putting `aqua` on the Blue row makes `aqua` find blue products, but `blue` does not find aqua ones. For a two-way synonym, the merchandiser adds each word to the other's row.
 
-**Deciding what cheap means.** Cheap is a business decision, not a catalog fact. It is written once, as a policy that reads `cheap` and caps the price, and it combines with whatever the vocabulary reads in the rest of the query. With the category reading handled by the vocabulary, that policy no longer needs to name olive oil.
+**Deciding what cheap means.** Cheap is a business decision, not a catalog fact. It is also rarely one number for a whole store: the demo's policies cap cheap olive oil at $10 and cheap chocolate at $2. So the merchandiser still decides a threshold for each category, or group of categories, where cheap should mean something, and writes it as a policy. What the vocabulary takes over is the other half of the policy, the fact that `olive oil` names a category. A store whose prices sit in a narrow range could go further and write a single policy that reads `cheap` alone and caps the price, whatever category the vocabulary reads in the rest of the query. The demo has no such policy.
 
 Before saving a word, the merchandiser can preview a search with it. A saved word is rebuilt straight away on the engine that saved it, so the next search reads it, and other engines pick it up at their next check for changes.
 
 ## 4. It stays in sync
 
-Because the rules are not written per value, the catalog and the search do not drift apart. When the catalog gains a category, its name is a word in the category vocabulary at the next data refresh. When it gains a brand, the brand appears in Data Management's review queue at the next data refresh.
+Because the rules are not written per value, the catalog and the search do not drift apart unnoticed. When the catalog gains a category or a brand, its name appears in Data Management at the next data refresh, as a new word waiting for review.
 
-One honest detail: after a vocabulary is first filled, PRISM does not trust new values blindly. The first fill of an empty vocabulary recognizes every value the catalog carries. After that, a value the catalog gains waits as **New** until a merchandiser recognizes it, because the same noise that put `Chocolate` in the brand field can arrive with the next import. Meanwhile, products carrying the new value are still found by ordinary text search. Recognizing it is one click. Nobody writes a rule.
+One honest detail: after a vocabulary is first filled, PRISM does not trust new values blindly. The first fill of an empty vocabulary recognizes every value the catalog carries. After that, a value the catalog gains, a category name as much as a brand, waits as **New** until a merchandiser recognizes it (or an operator runs the refresh with `--recognize-new`, which accepts them all), because the same noise that put `Chocolate` in the brand field can arrive with the next import. Meanwhile, products carrying the new value are still found by ordinary text search. Recognizing it is one click. Nobody writes a rule.
 
 ## 5. It is explainable
 
@@ -138,7 +138,7 @@ Screenshots of each example, before and after, follow in a later revision of thi
 
 - **Before:** the policy shown above, one per product type, each with its own price cap.
 - **From the catalog:** `olive oil` reads as the Olive oils category.
-- **Left for the merchandiser:** one decision, that cheap means under $10 in this store, written once for every category.
+- **Left for the merchandiser:** one decision, that cheap means under $10 for olive oil. Another category needs its own threshold, as chocolate does at $2, but not its own rule for what the category is called.
 
 ### `cup`
 
@@ -191,7 +191,8 @@ None of the three covers vocabularies extracted from the catalog, brand recognit
 **To verify on the demo before publishing:**
 
 - `steak` with policies off filters to a Meat category row, and which row carries the word.
-- `olive oil` with policies off reads as the Olive oils category, and whether the served demo has a generic `cheap` policy or only the per-phrase one shown above.
+- `olive oil` with policies off reads as the Olive oils category, and the served demo's `cheap` policies are still the two per-phrase ones in PRISM's policy set (olive oil at $10, chocolate at $2).
+- `nuts` and `hex nuts` still filter to both categories. The result described above was measured on 2026-11-08, and a word's meaning can now be narrowed by a clue in the product title, so `hex nuts` may no longer keep both.
 - `m8 x 20 socket cap screw` reads the thread size and the length as described, on the industrial persona.
 - The `cup` synonym is on the Mugs row of the persona the screenshot uses.
 

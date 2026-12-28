@@ -92,6 +92,17 @@
 # page change cannot move an image. Both workflows run it -- the tests one on
 # every pull request, the deploy one before the artifact is uploaded.
 
+# Measured figures in the articles (data/pr_measures.json)
+#
+# The merged-PR counts and median PR sizes in "Guardrails for coding agents"
+# (content/ai-tools/coding-agents-codebase-under-control, issue #43) are fields
+# of data/pr_measures.json. scripts/pr_measures.py writes it from the GitHub
+# API; its docstring defines each field. The file holds aggregate counts only:
+# no PR title, number or author, and the main repository and its sister
+# repositories are not named. Re-record it with the command in its "command"
+# field; the file also keeps the main commit and the time it was measured at.
+# Its counting is pinned on fixed data by tests/test_pr_measures.py.
+
 # Measured figures in the articles (data/slop_measures.json)
 #
 # The "AI slop" article (issue #32) is written from data/slop_measures.json,

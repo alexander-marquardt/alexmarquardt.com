@@ -1,0 +1,117 @@
+{
+ "command": "python3 scripts/pr_measures.py --main-repo <the main repository's owner/name> --sister-repo <owner/name> (once for each of the three sister repositories)",
+ "comparison": {
+  "kubernetes/kubernetes": {
+   "2026-10": {
+    "first_day": "2026-10-01",
+    "last_day": "2026-10-31",
+    "median_changed_lines": 132,
+    "merged": 570,
+    "per_week": 129
+   }
+  },
+  "microsoft/vscode": {
+   "2026-10": {
+    "first_day": "2026-10-01",
+    "last_day": "2026-10-31",
+    "median_changed_lines": 168,
+    "merged": 2549,
+    "per_week": 576
+   }
+  },
+  "python/cpython": {
+   "2026-10": {
+    "automated_backports": 696,
+    "first_day": "2026-10-01",
+    "last_day": "2026-10-31",
+    "median_changed_lines": 31,
+    "merged": 1607,
+    "per_week": 363
+   }
+  },
+  "rust-lang/rust": {
+   "2026-10": {
+    "first_day": "2026-10-01",
+    "last_day": "2026-10-31",
+    "median_changed_lines": 78,
+    "merged": 845,
+    "per_week": 191
+   }
+  }
+ },
+ "definitions": "the docstring of scripts/pr_measures.py",
+ "four_repositories": {
+  "2026-W41..2026-W44": {
+   "first_day": "2026-10-05",
+   "last_day": "2026-11-01",
+   "merged": 2760,
+   "per_week": 690,
+   "repositories": 4
+  }
+ },
+ "main_commit": "98aab2de27005bbc3b2bdd18b834c73eef6a3e82",
+ "main_repository": {
+  "april_to_november_8": {
+   "merged": 6235
+  },
+  "months": {
+   "2026-04": {
+    "first_day": "2026-04-01",
+    "last_day": "2026-04-30",
+    "median_changed_lines": 327,
+    "merged": 195,
+    "per_week": 46
+   },
+   "2026-05": {
+    "first_day": "2026-05-01",
+    "last_day": "2026-05-31",
+    "median_changed_lines": 247,
+    "merged": 340,
+    "per_week": 77
+   },
+   "2026-06": {
+    "first_day": "2026-06-01",
+    "last_day": "2026-06-30",
+    "median_changed_lines": 416,
+    "merged": 1026,
+    "per_week": 239
+   },
+   "2026-07": {
+    "first_day": "2026-07-01",
+    "last_day": "2026-07-31",
+    "median_changed_lines": 420,
+    "merged": 1351,
+    "per_week": 305
+   },
+   "2026-08": {
+    "first_day": "2026-08-01",
+    "last_day": "2026-08-31",
+    "median_changed_lines": 949,
+    "merged": 614,
+    "per_week": 139
+   },
+   "2026-09": {
+    "first_day": "2026-09-01",
+    "last_day": "2026-09-30",
+    "median_changed_lines": 1070,
+    "merged": 547,
+    "per_week": 128
+   },
+   "2026-10": {
+    "first_day": "2026-10-01",
+    "last_day": "2026-10-31",
+    "median_changed_lines": 492,
+    "merged": 1652,
+    "per_week": 373
+   },
+   "2026-11-01..2026-11-08": {
+    "first_day": "2026-11-01",
+    "last_day": "2026-11-08",
+    "median_changed_lines": 506,
+    "merged": 510,
+    "per_week": 446
+   }
+  }
+ },
+ "measured_at": "2026-12-11T22:07:56Z"
+}

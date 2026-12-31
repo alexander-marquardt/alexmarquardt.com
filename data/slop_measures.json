@@ -43,6 +43,54 @@
    "required": true
   },
   {
+   "check": "import-time-config-globals",
+   "evidence": ".github/workflows/import-time-config-globals.yaml",
+   "evidence_line": "python .github/scripts/check_import_time_config_globals.py",
+   "fails_the_pr": true,
+   "floor": "no setting read at import time",
+   "required": true
+  },
+  {
+   "check": "audit-grep",
+   "evidence": ".github/workflows/audit-grep.yaml",
+   "evidence_line": "Check no security-family noqa introduced here names nothing",
+   "fails_the_pr": true,
+   "floor": "a security-lint suppression names the input it clears",
+   "required": true
+  },
+  {
+   "check": "audit-grep",
+   "evidence": ".github/workflows/audit-grep.yaml",
+   "evidence_line": "Check each docs Default cell gives the default Settings holds",
+   "fails_the_pr": true,
+   "floor": "a documented default is the code's default",
+   "required": true
+  },
+  {
+   "check": "audit-grep",
+   "evidence": ".github/workflows/audit-grep.yaml",
+   "evidence_line": "Check served-path changes travel with their docs",
+   "fails_the_pr": true,
+   "floor": "a change to served code updates its docs",
+   "required": true
+  },
+  {
+   "check": "audit-grep",
+   "evidence": ".github/workflows/audit-grep.yaml",
+   "evidence_line": "Check the PR body says what the change could break",
+   "fails_the_pr": true,
+   "floor": "the PR says what it could break",
+   "required": true
+  },
+  {
+   "check": "red-commit-proof",
+   "evidence": ".github/workflows/ci.yaml",
+   "evidence_line": "fails when its proof fails",
+   "fails_the_pr": false,
+   "floor": "a new test fails before the fix",
+   "required": false
+  },
+  {
    "check": "changed-line-mutants",
    "evidence": ".github/workflows/changed-line-mutants.yaml",
    "evidence_line": "never fails on one",
@@ -51,8 +99,8 @@
    "required": false
   }
  ],
- "main_head": "fc203b493ce6a6ac0a726dde7b1b0f1e5bc07c8c",
- "measured_at": "2026-12-27T04:29:59Z",
+ "main_head": "113837f08e0641ce586fc811e9d023eafdb59508",
+ "measured_at": "2026-12-31T19:55:22Z",
  "red": [
   {
    "hours_red": 1.0,
@@ -103,10 +151,16 @@
    "week": "2026-W51"
   },
   {
-   "hours_red": 35.7,
-   "median_red_to_green_minutes": 32,
-   "spells": 25,
+   "hours_red": 36.2,
+   "median_red_to_green_minutes": 29,
+   "spells": 28,
    "week": "2026-W52"
+  },
+  {
+   "hours_red": 10.7,
+   "median_red_to_green_minutes": 33,
+   "spells": 15,
+   "week": "2026-W53"
   }
  ],
  "rounds": [
@@ -153,10 +207,16 @@
    "week": "2026-W51"
   },
   {
-   "fix_rounds": 365,
-   "fix_rounds_per_pr": 0.86,
-   "merged_prs": 422,
+   "fix_rounds": 412,
+   "fix_rounds_per_pr": 0.87,
+   "merged_prs": 476,
    "week": "2026-W52"
+  },
+  {
+   "fix_rounds": 238,
+   "fix_rounds_per_pr": 1.02,
+   "merged_prs": 233,
+   "week": "2026-W53"
   }
  ],
  "unmeasured": {
@@ -463,11 +523,19 @@
   },
   {
    "main_repairs": 6,
-   "main_repairs_per_100": 1.42,
-   "merged_prs": 422,
+   "main_repairs_per_100": 1.26,
+   "merged_prs": 476,
+   "reverts": 1,
+   "reverts_per_100": 0.21,
+   "week": "2026-W52"
+  },
+  {
+   "main_repairs": 5,
+   "main_repairs_per_100": 2.15,
+   "merged_prs": 233,
    "reverts": 0,
    "reverts_per_100": 0.0,
-   "week": "2026-W52"
+   "week": "2026-W53"
   }
  ]
 }

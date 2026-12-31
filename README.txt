@@ -95,7 +95,10 @@
 # Measured figures in the articles (data/slop_measures.json)
 #
 # The "AI slop" article (issue #32) is written from data/slop_measures.json,
-# not the other way round: every figure it quotes is a field of that file.
+# not the other way round: its rates, weekly counts and list of checks are
+# fields of that file, and tests/test_slop_article.py fails when its two tables
+# and the file disagree, so re-recording the file means updating the article.
+# The figures inside an incident come from the main repository's own issues.
 # scripts/slop_measures.py writes it from the main repository's first-parent
 # history, the agent fleet's recorded red spells and job log, and the list of
 # checks required on main; its docstring defines each field. The file holds

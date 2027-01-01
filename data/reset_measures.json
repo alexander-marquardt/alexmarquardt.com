@@ -1,0 +1,691 @@
+{
+ "arms": {
+  "within_24h": {
+   "figures": {
+    "fix": {
+     "checkpoint_120k": {
+      "output_per_token": {
+       "done_when_lines": {
+        "high": 1.263,
+        "low": 0.678,
+        "ratio": 0.948
+       },
+       "issues_closed": {
+        "high": 1.231,
+        "low": 0.813,
+        "ratio": 1.019
+       },
+       "merged_prs": {
+        "high": 1.145,
+        "low": 0.891,
+        "ratio": 1.008
+       },
+       "net_code_lines": {
+        "high": 37.127,
+        "low": 1.087,
+        "ratio": 12.842
+       },
+       "net_test_lines": {
+        "high": 1.477,
+        "low": 1.065,
+        "ratio": 1.239
+       }
+      },
+      "quality": {
+       "fix_jobs_per_merged_pr": 3.225,
+       "fix_rounds_per_merged_pr": 0.408,
+       "followed_up": 0.028,
+       "reverted": 0.004
+      }
+     },
+     "checkpoint_150k": {
+      "output_per_token": {
+       "done_when_lines": {
+        "high": 1.305,
+        "low": 0.761,
+        "ratio": 1.0
+       },
+       "issues_closed": {
+        "high": 1.226,
+        "low": 0.795,
+        "ratio": 1.0
+       },
+       "merged_prs": {
+        "high": 1.141,
+        "low": 0.88,
+        "ratio": 1.0
+       },
+       "net_code_lines": {
+        "high": 1.212,
+        "low": 0.797,
+        "ratio": 1.0
+       },
+       "net_test_lines": {
+        "high": 1.164,
+        "low": 0.853,
+        "ratio": 1.0
+       }
+      },
+      "quality": {
+       "fix_jobs_per_merged_pr": 3.149,
+       "fix_rounds_per_merged_pr": 0.464,
+       "followed_up": 0.025,
+       "reverted": 0.004
+      }
+     },
+     "summary_120k": {
+      "output_per_token": {
+       "done_when_lines": {
+        "high": 1.186,
+        "low": 0.634,
+        "ratio": 0.883
+       },
+       "issues_closed": {
+        "high": 1.25,
+        "low": 0.803,
+        "ratio": 1.01
+       },
+       "merged_prs": {
+        "high": 1.102,
+        "low": 0.84,
+        "ratio": 0.963
+       },
+       "net_code_lines": {
+        "high": 21.16,
+        "low": 1.077,
+        "ratio": 8.807
+       },
+       "net_test_lines": {
+        "high": 1.227,
+        "low": 0.888,
+        "ratio": 1.043
+       }
+      },
+      "quality": {
+       "fix_jobs_per_merged_pr": 3.267,
+       "fix_rounds_per_merged_pr": 0.473,
+       "followed_up": 0.027,
+       "reverted": 0.0
+      }
+     }
+    },
+    "impl": {
+     "checkpoint_120k": {
+      "output_per_token": {
+       "done_when_lines": {
+        "high": 1.187,
+        "low": 0.857,
+        "ratio": 1.014
+       },
+       "issues_closed": {
+        "high": 1.08,
+        "low": 0.827,
+        "ratio": 0.943
+       },
+       "merged_prs": {
+        "high": 0.991,
+        "low": 0.871,
+        "ratio": 0.928
+       },
+       "net_code_lines": {
+        "high": 0.179,
+        "low": 0.144,
+        "ratio": 0.161
+       },
+       "net_test_lines": {
+        "high": 2.093,
+        "low": 0.88,
+        "ratio": 1.3
+       }
+      },
+      "quality": {
+       "fix_jobs_per_merged_pr": 1.163,
+       "fix_rounds_per_merged_pr": 0.203,
+       "followed_up": 0.025,
+       "reverted": 0.006
+      }
+     },
+     "checkpoint_150k": {
+      "output_per_token": {
+       "done_when_lines": {
+        "high": 1.212,
+        "low": 0.807,
+        "ratio": 1.0
+       },
+       "issues_closed": {
+        "high": 1.143,
+        "low": 0.872,
+        "ratio": 1.0
+       },
+       "merged_prs": {
+        "high": 1.071,
+        "low": 0.93,
+        "ratio": 1.0
+       },
+       "net_code_lines": {
+        "high": 2.128,
+        "low": 0.176,
+        "ratio": 1.0
+       },
+       "net_test_lines": {
+        "high": 1.104,
+        "low": 0.909,
+        "ratio": 1.0
+       }
+      },
+      "quality": {
+       "fix_jobs_per_merged_pr": 1.466,
+       "fix_rounds_per_merged_pr": 0.207,
+       "followed_up": 0.024,
+       "reverted": 0.0
+      }
+     },
+     "summary_120k": {
+      "output_per_token": {
+       "done_when_lines": {
+        "high": 1.206,
+        "low": 0.785,
+        "ratio": 0.992
+       },
+       "issues_closed": {
+        "high": 1.131,
+        "low": 0.833,
+        "ratio": 0.97
+       },
+       "merged_prs": {
+        "high": 1.145,
+        "low": 0.964,
+        "ratio": 1.05
+       },
+       "net_code_lines": {
+        "high": 0.196,
+        "low": 0.135,
+        "ratio": 0.166
+       },
+       "net_test_lines": {
+        "high": 1.136,
+        "low": 0.905,
+        "ratio": 1.013
+       }
+      },
+      "quality": {
+       "fix_jobs_per_merged_pr": 1.026,
+       "fix_rounds_per_merged_pr": 0.187,
+       "followed_up": 0.032,
+       "reverted": 0.0
+      }
+     }
+    }
+   },
+   "separated": []
+  },
+  "within_72h": {
+   "figures": {
+    "fix": {
+     "checkpoint_120k": {
+      "output_per_token": {
+       "done_when_lines": {
+        "high": 1.25,
+        "low": 0.674,
+        "ratio": 0.938
+       },
+       "issues_closed": {
+        "high": 1.215,
+        "low": 0.804,
+        "ratio": 1.006
+       },
+       "merged_prs": {
+        "high": 1.142,
+        "low": 0.893,
+        "ratio": 1.008
+       },
+       "net_code_lines": {
+        "high": 36.773,
+        "low": 1.084,
+        "ratio": 12.726
+       },
+       "net_test_lines": {
+        "high": 1.471,
+        "low": 1.063,
+        "ratio": 1.235
+       }
+      },
+      "quality": {
+       "fix_jobs_per_merged_pr": 3.336,
+       "fix_rounds_per_merged_pr": 0.42,
+       "followed_up": 0.028,
+       "reverted": 0.003
+      }
+     },
+     "checkpoint_150k": {
+      "output_per_token": {
+       "done_when_lines": {
+        "high": 1.301,
+        "low": 0.763,
+        "ratio": 1.0
+       },
+       "issues_closed": {
+        "high": 1.223,
+        "low": 0.797,
+        "ratio": 1.0
+       },
+       "merged_prs": {
+        "high": 1.141,
+        "low": 0.881,
+        "ratio": 1.0
+       },
+       "net_code_lines": {
+        "high": 1.211,
+        "low": 0.797,
+        "ratio": 1.0
+       },
+       "net_test_lines": {
+        "high": 1.165,
+        "low": 0.856,
+        "ratio": 1.0
+       }
+      },
+      "quality": {
+       "fix_jobs_per_merged_pr": 3.234,
+       "fix_rounds_per_merged_pr": 0.472,
+       "followed_up": 0.025,
+       "reverted": 0.004
+      }
+     },
+     "summary_120k": {
+      "output_per_token": {
+       "done_when_lines": {
+        "high": 1.19,
+        "low": 0.651,
+        "ratio": 0.892
+       },
+       "issues_closed": {
+        "high": 1.247,
+        "low": 0.811,
+        "ratio": 1.008
+       },
+       "merged_prs": {
+        "high": 1.105,
+        "low": 0.843,
+        "ratio": 0.967
+       },
+       "net_code_lines": {
+        "high": 20.955,
+        "low": 1.07,
+        "ratio": 8.725
+       },
+       "net_test_lines": {
+        "high": 1.226,
+        "low": 0.889,
+        "ratio": 1.043
+       }
+      },
+      "quality": {
+       "fix_jobs_per_merged_pr": 3.414,
+       "fix_rounds_per_merged_pr": 0.492,
+       "followed_up": 0.026,
+       "reverted": 0.0
+      }
+     }
+    },
+    "impl": {
+     "checkpoint_120k": {
+      "output_per_token": {
+       "done_when_lines": {
+        "high": 1.184,
+        "low": 0.859,
+        "ratio": 1.011
+       },
+       "issues_closed": {
+        "high": 1.07,
+        "low": 0.826,
+        "ratio": 0.936
+       },
+       "merged_prs": {
+        "high": 0.987,
+        "low": 0.871,
+        "ratio": 0.926
+       },
+       "net_code_lines": {
+        "high": 0.183,
+        "low": 0.149,
+        "ratio": 0.166
+       },
+       "net_test_lines": {
+        "high": 2.033,
+        "low": 0.877,
+        "ratio": 1.28
+       }
+      },
+      "quality": {
+       "fix_jobs_per_merged_pr": 1.268,
+       "fix_rounds_per_merged_pr": 0.223,
+       "followed_up": 0.024,
+       "reverted": 0.006
+      }
+     },
+     "checkpoint_150k": {
+      "output_per_token": {
+       "done_when_lines": {
+        "high": 1.207,
+        "low": 0.812,
+        "ratio": 1.0
+       },
+       "issues_closed": {
+        "high": 1.14,
+        "low": 0.869,
+        "ratio": 1.0
+       },
+       "merged_prs": {
+        "high": 1.067,
+        "low": 0.931,
+        "ratio": 1.0
+       },
+       "net_code_lines": {
+        "high": 2.121,
+        "low": 0.182,
+        "ratio": 1.0
+       },
+       "net_test_lines": {
+        "high": 1.098,
+        "low": 0.914,
+        "ratio": 1.0
+       }
+      },
+      "quality": {
+       "fix_jobs_per_merged_pr": 1.608,
+       "fix_rounds_per_merged_pr": 0.226,
+       "followed_up": 0.024,
+       "reverted": 0.0
+      }
+     },
+     "summary_120k": {
+      "output_per_token": {
+       "done_when_lines": {
+        "high": 1.21,
+        "low": 0.793,
+        "ratio": 0.997
+       },
+       "issues_closed": {
+        "high": 1.137,
+        "low": 0.843,
+        "ratio": 0.983
+       },
+       "merged_prs": {
+        "high": 1.139,
+        "low": 0.973,
+        "ratio": 1.051
+       },
+       "net_code_lines": {
+        "high": 0.204,
+        "low": 0.142,
+        "ratio": 0.173
+       },
+       "net_test_lines": {
+        "high": 1.138,
+        "low": 0.918,
+        "ratio": 1.022
+       }
+      },
+      "quality": {
+       "fix_jobs_per_merged_pr": 1.162,
+       "fix_rounds_per_merged_pr": 0.213,
+       "followed_up": 0.031,
+       "reverted": 0.0
+      }
+     }
+    }
+   },
+   "separated": []
+  }
+ },
+ "command": "python3 scripts/reset_measures.py --repo <the fleet's repository> --ref 22966ab2377c5dc3fb7a19fb11e8e8032e34dc70",
+ "definitions": "the docstring of scripts/reset_measures.py",
+ "first_trial": {
+  "figures": {
+   "fix": {
+    "before": {
+     "output_per_token": {
+      "done_when_lines": {
+       "high": 1.37,
+       "low": 0.709,
+       "ratio": 1.0
+      },
+      "issues_closed": {
+       "high": 1.281,
+       "low": 0.726,
+       "ratio": 1.0
+      },
+      "merged_prs": {
+       "high": 1.154,
+       "low": 0.86,
+       "ratio": 1.0
+      },
+      "net_code_lines": {
+       "high": 1.451,
+       "low": 0.669,
+       "ratio": 1.0
+      },
+      "net_test_lines": {
+       "high": 1.537,
+       "low": 0.608,
+       "ratio": 1.0
+      }
+     },
+     "quality": {
+      "fix_jobs_per_merged_pr": 1.736,
+      "fix_rounds_per_merged_pr": 0.477,
+      "followed_up": 0.011,
+      "reverted": 0.011
+     }
+    },
+    "trial": {
+     "output_per_token": {
+      "done_when_lines": {
+       "high": 1.506,
+       "low": 0.825,
+       "ratio": 1.13
+      },
+      "issues_closed": {
+       "high": 1.134,
+       "low": 0.704,
+       "ratio": 0.897
+      },
+      "merged_prs": {
+       "high": 1.023,
+       "low": 0.769,
+       "ratio": 0.886
+      },
+      "net_code_lines": {
+       "high": 0.893,
+       "low": 0.506,
+       "ratio": 0.681
+      },
+      "net_test_lines": {
+       "high": 0.965,
+       "low": 0.555,
+       "ratio": 0.74
+      }
+     },
+     "quality": {
+      "fix_jobs_per_merged_pr": 1.923,
+      "fix_rounds_per_merged_pr": 0.545,
+      "followed_up": 0.005,
+      "reverted": 0.005
+     }
+    }
+   },
+   "impl": {
+    "before": {
+     "output_per_token": {
+      "done_when_lines": {
+       "high": 1.177,
+       "low": 0.816,
+       "ratio": 1.0
+      },
+      "issues_closed": {
+       "high": 1.156,
+       "low": 0.862,
+       "ratio": 1.0
+      },
+      "merged_prs": {
+       "high": 1.069,
+       "low": 0.937,
+       "ratio": 1.0
+      },
+      "net_code_lines": {
+       "high": 1.372,
+       "low": 0.678,
+       "ratio": 1.0
+      },
+      "net_test_lines": {
+       "high": 2.282,
+       "low": -1.161,
+       "ratio": 1.0
+      }
+     },
+     "quality": {
+      "fix_jobs_per_merged_pr": 0.729,
+      "fix_rounds_per_merged_pr": 0.182,
+      "followed_up": 0.013,
+      "reverted": 0.005
+     }
+    },
+    "trial": {
+     "output_per_token": {
+      "done_when_lines": {
+       "high": 1.166,
+       "low": 0.798,
+       "ratio": 0.966
+      },
+      "issues_closed": {
+       "high": 1.061,
+       "low": 0.771,
+       "ratio": 0.905
+      },
+      "merged_prs": {
+       "high": 1.155,
+       "low": 1.0,
+       "ratio": 1.072
+      },
+      "net_code_lines": {
+       "high": 0.804,
+       "low": 0.48,
+       "ratio": 0.624
+      },
+      "net_test_lines": {
+       "high": 2.28,
+       "low": 1.447,
+       "ratio": 1.796
+      }
+     },
+     "quality": {
+      "fix_jobs_per_merged_pr": 0.857,
+      "fix_rounds_per_merged_pr": 0.246,
+      "followed_up": 0.01,
+      "reverted": 0.002
+     }
+    }
+   }
+  },
+  "separated": []
+ },
+ "sources": [
+  "tests/fixtures/arm_output_6182/arms/report-72h.md",
+  "tests/fixtures/arm_output_6182/arms/report-24h.md",
+  "tests/fixtures/arm_output_6182/before/report-72h.md",
+  "tests/fixtures/arm_output_5301_step1/report.md"
+ ],
+ "summary_without_instructions": {
+  "figures": {
+   "fix": {
+    "summary_without_instructions": {
+     "output_per_token": {
+      "done_when_lines": {
+       "high": 1.435,
+       "low": 0.772,
+       "ratio": 1.075
+      },
+      "issues_closed": {
+       "high": 1.194,
+       "low": 0.725,
+       "ratio": 0.931
+      },
+      "merged_prs": {
+       "high": 1.276,
+       "low": 0.961,
+       "ratio": 1.109
+      },
+      "net_code_lines": {
+       "high": 1.725,
+       "low": 0.98,
+       "ratio": 1.318
+      },
+      "net_test_lines": {
+       "high": 1.85,
+       "low": 1.068,
+       "ratio": 1.426
+      }
+     },
+     "quality": {
+      "fix_jobs_per_merged_pr": 1.881,
+      "fix_rounds_per_merged_pr": 0.538,
+      "followed_up": 0.005,
+      "reverted": 0.005
+     }
+    }
+   },
+   "impl": {
+    "summary_without_instructions": {
+     "output_per_token": {
+      "done_when_lines": {
+       "high": 1.054,
+       "low": 0.715,
+       "ratio": 0.865
+      },
+      "issues_closed": {
+       "high": 0.948,
+       "low": 0.689,
+       "ratio": 0.811
+      },
+      "merged_prs": {
+       "high": 1.144,
+       "low": 0.982,
+       "ratio": 1.058
+      },
+      "net_code_lines": {
+       "high": 0.348,
+       "low": 0.209,
+       "ratio": 0.27
+      },
+      "net_test_lines": {
+       "high": 1.652,
+       "low": 1.055,
+       "ratio": 1.309
+      }
+     },
+     "quality": {
+      "fix_jobs_per_merged_pr": 0.87,
+      "fix_rounds_per_merged_pr": 0.251,
+      "followed_up": 0.01,
+      "reverted": 0.002
+     }
+    }
+   }
+  },
+  "separated": [
+   {
+    "higher": "summary_without_instructions",
+    "kind": "impl",
+    "lower": "summary_120k",
+    "unit": "net_code_lines"
+   },
+   {
+    "higher": "summary_without_instructions",
+    "kind": "impl",
+    "lower": "checkpoint_120k",
+    "unit": "net_code_lines"
+   }
+  ]
+ }
+}

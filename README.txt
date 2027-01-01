@@ -105,3 +105,15 @@
 # data by tests/test_slop_measures.py:
 #
 #   python3 -m unittest discover -s tests
+
+# Measured figures in the articles (data/reset_measures.json)
+#
+# The article on how a coding agent should reset its context (issue #49) is
+# written from data/reset_measures.json. scripts/reset_measures.py writes it
+# from the reports the agent fleet's own repository committed for the
+# experiment; its docstring defines each field. Every output figure is a ratio
+# to the control arm. The file holds no token total, no job count and no
+# output per million tokens, because those together give a token total (#41).
+# Re-record it with the command in its "command" field, which names the commit
+# the reports were read at. Its reading is pinned on fixed data by
+# tests/test_reset_measures.py.
